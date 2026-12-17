@@ -1,6 +1,9 @@
 name: Desplegar frontend ASDU
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
