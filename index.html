@@ -1,911 +1,1726 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="ASDU - Association of Software Developers UNSAAC. Círculo de estudios universitario dedicado al desarrollo de software, innovación y formación tecnológica.">
-    <title>ASDU | Association of Software Developers UNSAAC</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CXMT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sitio del plan estratégico 2027–2031 de ChangXin Memory Technologies (CXMT), fabricante chino de memorias DRAM. Presenta el diagnóstico (EFE, EFI, MPC), las estrategias FODA, las matrices PEyEA, BCG e IE, la MPEC, los cuatro ejes estratégicos, el presupuesto y la implementación. Incluye gráficos, tablas detalladas, modo claro y oscuro, y enlaces a los PDF del documento y de las diapositivas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* ============================================================
+   PLAN DE DISEÑO — "dossier de ingeniería"
+   Paleta: azul de oblea (CXMT) sobre papel frío; hero siempre oscuro.
+   Tipos: Archivo (display), IBM Plex Sans (texto), IBM Plex Mono (datos/códigos).
+   Layout: contenedor 1180 px, secciones numeradas como etapas del método,
+   paneles de datos, tablas en desplegables, SVG a escala.
+   ============================================================ */
+:root{
+  --bg:#F3F6FA; --bg-soft:#E8EEF7; --surface:#FFFFFF; --surface-2:#EEF3FA;
+  --ink:#0C1A2C; --ink-2:#475A73; --ink-3:#74869E;
+  --line:#D3DDEA; --line-strong:#B4C4DA;
+  --accent:#146DC6; --accent-strong:#0E4C8F; --accent-soft:#DCEAFA;
+  --good:#157F3D; --good-soft:#E0F2E5;
+  --bad:#B23A31; --bad-soft:#F8E2DF;
+  --warn:#A06500; --warn-soft:#FBEED2;
+  --chart1:#1F3864; --chart2:#146DC6; --chart3:#5BA3E8; --chart4:#A9CDF3;
+  --header-bg:rgba(255,255,255,.86);
+  --shadow-sm:0 1px 2px rgba(12,26,44,.05),0 6px 18px rgba(12,26,44,.05);
+  --shadow-md:0 14px 40px rgba(12,26,44,.12);
+  --radius:16px;
+  --font-display:"Archivo","Space Grotesk",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  /* hero: mismo mundo oscuro en ambos temas */
+  --hero-bg:#07162C; --hero-bg-2:#0E2B52; --hero-ink:#F2F7FF; --hero-muted:#A9BCDA;
+  --hero-line:rgba(148,190,255,.10); --hero-chip:rgba(148,190,255,.22);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08111F; --bg-soft:#0C1A2E; --surface:#0E1C31; --surface-2:#13253E;
+    --ink:#E9F0FA; --ink-2:#A9BAD2; --ink-3:#7C90AC;
+    --line:#1E3350; --line-strong:#2D486D;
+    --accent:#4C9BF0; --accent-strong:#8FC1FF; --accent-soft:#16304F;
+    --good:#4CC27A; --good-soft:#123024;
+    --bad:#F08074; --bad-soft:#34191A;
+    --warn:#F0B54B; --warn-soft:#33270F;
+    --chart1:#3D6BB0; --chart2:#4C9BF0; --chart3:#8CC4FF; --chart4:#D6E9FF;
+    --header-bg:rgba(8,17,31,.84);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+    --shadow-md:0 14px 40px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08111F; --bg-soft:#0C1A2E; --surface:#0E1C31; --surface-2:#13253E;
+  --ink:#E9F0FA; --ink-2:#A9BAD2; --ink-3:#7C90AC;
+  --line:#1E3350; --line-strong:#2D486D;
+  --accent:#4C9BF0; --accent-strong:#8FC1FF; --accent-soft:#16304F;
+  --good:#4CC27A; --good-soft:#123024;
+  --bad:#F08074; --bad-soft:#34191A;
+  --warn:#F0B54B; --warn-soft:#33270F;
+  --chart1:#3D6BB0; --chart2:#4C9BF0; --chart3:#8CC4FF; --chart4:#D6E9FF;
+  --header-bg:rgba(8,17,31,.84);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  --shadow-md:0 14px 40px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
 
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--header-bg)}
+img{max-width:100%;height:auto}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{
+  width:100%;max-width:1180px;margin-inline:auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+}
+
+/* ---------- barra superior ---------- */
+.topbar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:var(--header-bg);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(1.5) blur(12px);backdrop-filter:saturate(1.5) blur(12px);
+}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand-mark{width:26px;height:26px;flex:0 0 auto;color:var(--accent)}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text b{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:-.01em}
+.brand-text span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+.nav{display:flex;align-items:center;justify-content:flex-end;gap:2px;margin-left:auto;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:4px 0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:color .15s,background-color .15s}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav a.active{color:var(--accent-strong);background:var(--accent-soft)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:var(--hero-ink);
+  background:
+    radial-gradient(820px 480px at 82% 18%, rgba(28,120,214,.34), transparent 62%),
+    radial-gradient(640px 420px at 4% 100%, rgba(31,56,100,.6), transparent 62%),
+    linear-gradient(158deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
+  background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse 88% 78% at 50% 38%, #000 32%, transparent 86%);
+  mask-image:radial-gradient(ellipse 88% 78% at 50% 38%, #000 32%, transparent 86%);
+}
+.hero .wrap{position:relative;z-index:1;padding-top:56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:40px;align-items:center}
+.hero-logos{display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.logo-tile{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;height:44px;padding:7px 9px;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.logo-tile img{display:block;height:30px;width:auto}
+.logo-tile--wide{padding:6px 14px}
+.logo-tile--wide img{height:22px}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB8EA;margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.eyebrow i{display:inline-block;width:22px;height:1px;background:#3E6CA8;margin-right:2px}
+.hero h1{
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.032em;line-height:.98;
+  font-size:clamp(2.5rem,5.2vw,4.4rem);margin:0 0 18px;color:#fff;text-wrap:balance;
+}
+.h1-sub{display:block;font-weight:500;color:#BBD3F2;font-size:.54em;letter-spacing:-.015em;line-height:1.12;margin-top:.42em}
+.tag-chip{display:inline-block;vertical-align:middle;font-family:var(--font-mono);font-size:.5em;font-weight:500;letter-spacing:.02em;padding:.22em .5em;border:1px solid var(--hero-chip);border-radius:8px;color:#CFE2FA;margin-left:.3em;transform:translateY(-.22em)}
+.hero-lead{color:#C6D8F0;font-size:1.05rem;line-height:1.65;max-width:55ch;margin:0 0 26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:background-color .15s,transform .15s,border-color .15s}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+.btn-primary{background:#1B7BE0;color:#fff}
+.btn-primary:hover{background:#2E8BEF;transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(157,196,246,.38);color:#E2EEFD}
+.btn-ghost:hover{background:rgba(120,175,240,.13);border-color:rgba(157,196,246,.65)}
+.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin:0;padding-top:20px;border-top:1px solid rgba(148,190,255,.18)}
+.hero-meta div:last-child{grid-column:1 / -1}
+.hero-meta dt{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#7FA4D8;margin:0 0 3px}
+.hero-meta dd{margin:0;font-size:13.5px;color:#DCE8F8;line-height:1.45}
+.wafer{display:flex;flex-direction:column;align-items:center;gap:10px}
+.wafer svg{width:100%;max-width:420px;height:auto;display:block}
+.w-ring{fill:none;stroke:rgba(148,190,255,.22);stroke-width:1}
+.w-disc{fill:url(#waferGlow);stroke:rgba(148,190,255,.4);stroke-width:1.4}
+.w-ring2{fill:none;stroke:rgba(148,190,255,.26);stroke-width:1;stroke-dasharray:3 5}
+.w-die-on{fill:rgba(52,150,245,.55);stroke:rgba(150,206,255,.95);stroke-width:.9;animation:diePulse 5s ease-in-out infinite}
+.w-die-hot{fill:rgba(214,236,255,.9);animation:diePulse 5s ease-in-out infinite;animation-delay:-2.4s}
+@keyframes diePulse{0%,100%{opacity:.62}50%{opacity:1}}
+.wafer figcaption{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7FA4D8}
+.hero-stats{
+  position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:48px;border-top:1px solid rgba(148,190,255,.18);
+}
+.stat{padding:20px 22px 24px;display:flex;flex-direction:column;gap:3px}
+.stat + .stat{border-left:1px solid rgba(148,190,255,.14)}
+.stat:first-child{padding-left:0}
+.stat-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8FB8EA}
+.stat-v{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.02em;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.stat-d{font-size:12.5px;color:var(--hero-muted);line-height:1.4}
+
+/* ---------- secciones ---------- */
+.section{padding-block:clamp(56px,7.5vw,92px);scroll-margin-top:72px}
+.section--alt{background:var(--bg-soft);border-block:1px solid var(--line)}
+.sec-head{max-width:780px;margin-bottom:clamp(28px,4vw,44px)}
+.sec-kicker{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-strong);font-weight:500;margin:0 0 14px}
+.sec-num{display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:30px;padding:0 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent-strong);font-weight:600;letter-spacing:.03em}
+.sec-head h2{font-family:var(--font-display);font-weight:800;letter-spacing:-.022em;line-height:1.08;font-size:clamp(1.75rem,3.1vw,2.55rem);margin:0 0 14px;text-wrap:balance;color:var(--ink)}
+.sec-lead{color:var(--ink-2);font-size:1.04rem;line-height:1.65;max-width:66ch;margin:0}
+.subhead{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin:34px 0 14px}
+
+/* rejillas */
+.grid{display:grid;gap:clamp(14px,2vw,22px)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:940px){
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .wafer svg{max-width:260px}
+}
+@media (max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .brand-text span{display:none}
+  .hero .wrap{padding-top:38px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:16px 14px 18px}
+  .stat:nth-child(odd){padding-left:0;border-left:0}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid rgba(148,190,255,.14)}
+  .hero-meta{grid-template-columns:1fr}
+}
+
+/* paneles */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.3vw,26px);box-shadow:var(--shadow-sm);min-width:0}
+.panel h3{font-family:var(--font-display);font-weight:700;font-size:1.08rem;letter-spacing:-.01em;line-height:1.25;margin:0 0 6px;color:var(--ink)}
+.k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin:0 0 10px}
+.p{margin:0 0 12px;color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.p:last-child{margin-bottom:0}
+.prose p{max-width:64ch;margin:0 0 14px;color:var(--ink-2)}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--ink)}
+
+/* chips y etiquetas */
+.tag{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.tag--pos{color:var(--good);background:var(--good-soft);border-color:transparent}
+.tag--neg{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.tag--acc{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
+.badge{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge--good{background:var(--good-soft);color:var(--good)}
+.badge--acc{background:var(--accent-soft);color:var(--accent-strong)}
+.badge--warn{background:var(--warn-soft);color:var(--warn)}
+.badge--bad{background:var(--bad-soft);color:var(--bad)}
+.badge--line{border:1px solid var(--line);color:var(--ink-2);background:var(--surface)}
+.factor-tags{display:flex;flex-wrap:wrap;gap:5px}
+
+/* ficha técnica (empresa) */
+.profile-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:860px){.profile-grid{grid-template-columns:1fr}}
+.spec-list{display:grid;gap:0;margin:0}
+.spec-list div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.spec-list div:last-child{border-bottom:1px solid var(--line)}
+.spec-list dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.spec-list dd{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.pot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+@media (max-width:640px){.pot-list{grid-template-columns:1fr}}
+.pot-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:14px;color:var(--ink-2);line-height:1.5}
+.pot-list b{color:var(--ink);font-weight:600}
+.pot-n{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--accent-strong)}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* filosofía */
+.quote-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+@media (max-width:760px){.quote-grid{grid-template-columns:1fr}}
+.quote-card{position:relative;padding:26px 26px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
+.quote-card .qmark{font-family:var(--font-display);font-weight:800;font-size:44px;line-height:.6;color:var(--accent);opacity:.55;display:block;margin-bottom:12px}
+.quote-card blockquote{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(1.12rem,1.7vw,1.32rem);line-height:1.35;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.quote-card p{margin:14px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.quote-card--accent{background:var(--accent-soft);border-color:transparent}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.values{grid-template-columns:1fr}}
+.value{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.value b{display:block;font-family:var(--font-display);font-weight:700;font-size:.98rem;margin-bottom:3px}
+.value span{font-size:13px;color:var(--ink-2);line-height:1.45;display:block}
+.policy-list{columns:2;column-gap:34px;padding-left:0;list-style:none;margin:0;counter-reset:pol}
+@media (max-width:760px){.policy-list{columns:1}}
+.policy-list li{counter-increment:pol;position:relative;padding:9px 0 9px 38px;border-top:1px solid var(--line);break-inside:avoid;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.policy-list li::before{content:counter(pol,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--accent-strong)}
+.policy-list b{color:var(--ink);font-weight:600}
+
+/* cuadrantes FODA / auditoría */
+.quad{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.2vw,24px);min-width:0}
+.quad--good{background:linear-gradient(180deg,var(--good-soft),var(--surface) 58%)}
+.quad--bad{background:linear-gradient(180deg,var(--bad-soft),var(--surface) 58%)}
+.quad h3{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.06rem;margin:0 0 16px;letter-spacing:-.01em}
+.q-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.quad--good .q-dot{background:var(--good)}
+.quad--bad .q-dot{background:var(--bad)}
+.q-count{margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--ink-3);letter-spacing:.04em}
+.factors{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.factors li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;line-height:1.48;color:var(--ink)}
+.factors .code{font-family:var(--font-mono);font-weight:600;font-size:11px;padding:2px 6px;border-radius:6px;margin-top:1px;line-height:1.5}
+.quad--good .code{background:var(--good-soft);color:var(--good)}
+.quad--bad .code{background:var(--bad-soft);color:var(--bad)}
+.quad--good .factors li + li{border-top:1px solid var(--line);padding-top:10px}
+.quad--bad .factors li + li{border-top:1px solid var(--line);padding-top:10px}
+
+/* tarjetas de puntaje (EFE / EFI) */
+.score-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.score-top .k{margin:0}
+.score-row{display:flex;align-items:baseline;gap:8px}
+.score-num{font-family:var(--font-display);font-weight:800;font-size:clamp(2.7rem,5vw,3.5rem);line-height:1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.score-of{font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}
+.meter{position:relative;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);margin:14px 0 4px}
+.meter-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--chart2),var(--accent))}
+.meter-mid{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink-3);border-radius:2px}
+.meter-scale{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--ink-3);margin-bottom:14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.kv div{background:var(--surface-2);border-radius:10px;padding:9px 12px;min-width:0}
+.kv dt{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1px}
+.kv dd{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.18rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bullets{margin:0;padding:0 0 0 18px;display:grid;gap:5px;font-size:14px;color:var(--ink-2);line-height:1.5}
+.bullets li::marker{color:var(--accent)}
+
+/* gráficos de barras */
+.bars{display:grid;gap:12px;margin:8px 0 4px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,164px) minmax(0,1fr) 52px;align-items:center;gap:12px}
+@media (max-width:560px){.bar-row{grid-template-columns:minmax(96px,118px) minmax(0,1fr) 44px;gap:8px}}
+.bar-name{font-size:13.5px;color:var(--ink-2);font-weight:500;line-height:1.3}
+.bar-track{height:14px;border-radius:5px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar-fill{display:block;height:100%;border-radius:4px;background:var(--chart1)}
+.bar-row--cxmt .bar-name{color:var(--ink);font-weight:600}
+.bar-row--cxmt .bar-fill{background:var(--accent)}
+.bar-row--win .bar-fill{background:var(--accent)}
+.bar-row--win .bar-name{color:var(--ink);font-weight:600}
+.bar-val{font-family:var(--font-mono);font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* FODA: tarjetas de estrategia */
+.foda-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+@media (max-width:900px){.foda-grid{grid-template-columns:1fr}}
+.foda-col{display:grid;gap:clamp(14px,2vw,22px);align-content:start;min-width:0}
+.foda-block{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden;min-width:0}
+.foda-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.foda-code{font-family:var(--font-mono);font-weight:600;font-size:12px;letter-spacing:.02em;padding:2px 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent-strong)}
+.foda-head h3{font-family:var(--font-display);font-weight:700;font-size:.98rem;margin:0;letter-spacing:-.005em}
+.foda-head p{margin:0 0 0 auto;font-size:12px;color:var(--ink-3);line-height:1.3}
+.strategy{padding:15px 20px;display:grid;gap:8px}
+.strategy + .strategy{border-top:1px solid var(--line)}
+.strategy-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.strategy-code{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-strong)}
+.strategy-type{margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.strategy p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+
+/* matrices: panel gráfico + lectura */
+.matrix-panel{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(20px,3.4vw,44px);align-items:center;padding:clamp(18px,2.6vw,32px);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);min-width:0}
+.matrix-panel + .matrix-panel{margin-top:clamp(16px,2.4vw,26px)}
+@media (max-width:900px){.matrix-panel{grid-template-columns:1fr}}
+.figbox{min-width:0}
+.figcap{margin-top:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-3);line-height:1.5}
+.matrix-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.matrix-title h3{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-.018em;margin:0}
+.dim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.dim{background:var(--surface-2);border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dim span{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.dim b{font-family:var(--font-display);font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.dim b.neg{color:var(--bad)}
+.dim b.pos{color:var(--good)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.sw--good{background:var(--good);opacity:.55}
+.sw--warn{background:var(--warn);opacity:.6}
+.sw--bad{background:var(--bad);opacity:.55}
+.sw--acc{background:var(--accent)}
+.sw--mut{background:var(--ink-3);opacity:.55}
+
+/* SVG theme-aware */
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font-mono);font-size:10.5px;fill:var(--ink-2)}
+.chart .c-grid{stroke:var(--line);stroke-width:1}
+.chart .c-axis{stroke:var(--ink-3);stroke-width:1.1}
+.chart .c-border{fill:none;stroke:var(--line-strong);stroke-width:1}
+.chart .c-muted{fill:var(--ink-3);font-size:9.5px;letter-spacing:.12em;font-weight:600}
+.chart .c-quad-on{fill:var(--accent-strong);font-size:9.5px;letter-spacing:.12em;font-weight:600}
+.chart .c-strong{fill:var(--ink);font-weight:600;font-size:10.5px;stroke:var(--surface);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.chart .c-sub{fill:var(--ink-3);font-size:9.5px;stroke:var(--surface);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.chart .c-leader{stroke:var(--ink-3);stroke-width:.9;opacity:.75}
+.chart .c-best{fill:var(--accent);fill-opacity:.11;stroke:var(--accent);stroke-opacity:.38;stroke-width:1}
+.chart .c-bub{fill:var(--accent);fill-opacity:.26;stroke:var(--accent);stroke-width:1.6}
+.chart .c-bub-dog{fill:var(--ink-3);fill-opacity:.24;stroke:var(--ink-3);stroke-width:1.5}
+.chart .c-inbub{fill:var(--ink);font-weight:600;font-size:10.5px}
+.chart .c-dot{fill:var(--accent);stroke:var(--surface);stroke-width:2.6}
+.chart .c-arrow{fill:var(--accent)}
+.chart .c-vec{stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.chart .c-node{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.chart .cell-good{fill:var(--good);fill-opacity:.17}
+.chart .cell-warn{fill:var(--warn);fill-opacity:.17}
+.chart .cell-bad{fill:var(--bad);fill-opacity:.15}
+.chart .c-cellnum{fill:var(--ink-3);font-weight:600;font-size:11px;letter-spacing:.06em}
+.chart .c-hit{fill:var(--accent);stroke:var(--surface);stroke-width:2.6}
+
+/* MPEC */
+.mpec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);align-items:stretch}
+@media (max-width:860px){.mpec-grid{grid-template-columns:1fr}}
+.mpec-card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0}
+.mpec-card--win{background:linear-gradient(180deg,var(--accent-soft),var(--surface) 62%);border-color:var(--accent)}
+.mpec-card .score-top{margin-bottom:0}
+.mpec-pta{display:flex;align-items:baseline;gap:7px;margin:2px 0 0}
+.mpec-pta b{font-family:var(--font-display);font-weight:800;font-size:2.7rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mpec-pta span{font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.mpec-card p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.mpec-card .factor-tags{margin-top:auto;padding-top:6px}
+
+/* objetivos */
+.axis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+@media (max-width:860px){.axis-grid{grid-template-columns:1fr}}
+.axis{padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;min-width:0}
+.axis-top{display:flex;align-items:center;gap:12px}
+.axis-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:var(--accent-soft);color:var(--accent-strong);font-family:var(--font-display);font-weight:800;font-size:1.12rem;flex:0 0 auto}
+.axis-top .k{margin:0}
+.axis h3{font-family:var(--font-display);font-weight:700;font-size:1.14rem;letter-spacing:-.012em;line-height:1.28;margin:0}
+.axis dl{display:grid;gap:8px;margin:0}
+.axis dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;font-size:13.5px;line-height:1.48}
+.axis dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.axis dd{margin:0;color:var(--ink-2)}
+.axis-goal{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.axis-goal b{font-family:var(--font-display);font-weight:800;font-size:1.9rem;letter-spacing:-.02em;color:var(--accent-strong);font-variant-numeric:tabular-nums;line-height:1}
+.axis-goal span{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.note{margin-top:18px;padding:16px 20px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:14px;line-height:1.55}
+.note b{font-weight:600}
+
+/* dona de presupuesto */
+.budget-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.4vw,44px);align-items:center}
+@media (max-width:880px){.budget-grid{grid-template-columns:1fr}}
+.donut-box{position:relative;max-width:280px;margin-inline:auto;width:100%}
+.donut{width:100%;height:auto;display:block}
+.donut-track{fill:none;stroke:var(--surface-2);stroke-width:24}
+.donut-seg{fill:none;stroke-width:24}
+.ds1{stroke:var(--chart1)} .ds2{stroke:var(--chart2)} .ds3{stroke:var(--chart3)} .ds4{stroke:var(--chart4)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.donut-center b{font-family:var(--font-display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em;line-height:1}
+.donut-center span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+.budget-legend{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.budget-legend li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+.budget-legend li:last-child{border-bottom:1px solid var(--line)}
+.bl-sw{width:12px;height:12px;border-radius:3px;margin-top:5px}
+.bl-name{font-size:14px;font-weight:600;line-height:1.35}
+.bl-name small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.4}
+.bl-val{font-family:var(--font-mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* pasos / listas de implementación */
+.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:12px}
+.steps li{counter-increment:step;position:relative;padding-left:42px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.steps li::before{content:counter(step);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent-strong);font-family:var(--font-mono);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--ink);font-weight:600}
+.mini-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mini-list li{position:relative;padding-left:18px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.mini-list li::before{content:"";position:absolute;left:0;top:.58em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.mini-list b{color:var(--ink);font-weight:600}
+
+/* efectos */
+.effect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+@media (max-width:820px){.effect-grid{grid-template-columns:1fr}}
+.effect{padding:20px 22px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);min-width:0}
+.effect h3{font-family:var(--font-display);font-weight:700;font-size:1.02rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.effect .e-idx{font-family:var(--font-mono);font-size:10.5px;font-weight:600;color:var(--accent-strong);background:var(--accent-soft);border-radius:6px;padding:2px 7px}
+.effect dt{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin:0 0 2px}
+.effect dd{margin:0 0 12px;font-size:13.5px;line-height:1.52;color:var(--ink-2)}
+.effect dd:last-child{margin-bottom:0}
+.effect .e-eff{color:var(--ink)}
+
+/* conclusiones */
+.close-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,26px)}
+@media (max-width:820px){.close-grid{grid-template-columns:1fr}}
+.close-panel{padding:clamp(20px,2.6vw,30px);border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0}
+.close-panel--rec{background:linear-gradient(180deg,var(--good-soft),var(--surface) 55%)}
+.close-panel h3{font-family:var(--font-display);font-weight:800;font-size:1.25rem;letter-spacing:-.015em;margin:0 0 16px}
+.num-list{list-style:none;margin:0;padding:0;counter-reset:nl;display:grid;gap:12px}
+.num-list li{counter-increment:nl;position:relative;padding-left:34px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.num-list li::before{content:counter(nl);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent-strong);font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.close-panel--rec .num-list li::before{background:var(--good-soft);color:var(--good)}
+.num-list b{color:var(--ink);font-weight:600}
+
+/* desplegables y tablas */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:14px;overflow:hidden;min-width:0}
+details > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+details > summary::-webkit-details-marker{display:none}
+details > summary::after{content:"+";font-family:var(--font-mono);font-size:17px;line-height:1;color:var(--accent);flex:0 0 auto}
+details[open] > summary::after{content:"–"}
+details[open] > summary{border-bottom:1px solid var(--line)}
+.details-body{padding:14px 16px 18px}
+.table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.data{width:100%;border-collapse:collapse;font-size:13px;line-height:1.42;min-width:620px}
+table.data th{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--ink-2);background:var(--surface-2);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+table.data tr:last-child td{border-bottom:0}
+table.data td.num, table.data th.num{text-align:right;font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data td.c, table.data th.c{text-align:center}
+table.data .group td{background:var(--surface-2);font-family:var(--font-mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+table.data .total td{background:var(--warn-soft);font-weight:600;border-top:1px solid var(--line-strong)}
+table.data .code-cell{font-family:var(--font-mono);font-weight:600;font-size:11.5px;white-space:nowrap;color:var(--ink-2)}
+table.data .win{color:var(--accent-strong);font-weight:600}
+.refs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.refs li{font-size:13px;line-height:1.5;color:var(--ink-2);padding-left:34px;position:relative;word-break:break-word}
+.refs li .rn{position:absolute;left:0;top:1px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.refs a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+.refs a:hover{text-decoration:underline}
+
+/* pie */
+.foot{position:relative;overflow:hidden;background:linear-gradient(158deg,var(--hero-bg),var(--hero-bg-2));color:var(--hero-ink);padding-block:44px 30px;margin-top:0}
+.foot::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:46px 46px;opacity:.6;pointer-events:none}
+.foot .wrap{position:relative;z-index:1}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand .logo-tile{height:40px;padding:6px 10px}
+.foot-brand .logo-tile img{height:22px}
+.foot-title b{display:block;font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.foot-title span{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8FB8EA}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px}
+.foot-links .btn{font-size:13px;padding:8px 14px}
+.foot-line{margin:26px 0 0;padding-top:16px;border-top:1px solid rgba(148,190,255,.18);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--hero-muted)}
+.foot-line a{color:#BFD9FA;text-decoration:none}
+.foot-line a:hover{text-decoration:underline}
+</style>
+</head>
 <body>
 
-    <!-- ==================== NAVEGACIÓN ==================== -->
-    <header>
-        <nav>
-            <div>
-                <a href="#inicio">
-                    <strong>ASDU</strong>
-                </a>
-            </div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Plan estratégico CXMT, ir al inicio">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9h16M5 13h16M5 17h16M9 5v16M13 5v16M17 5v16" stroke="currentColor" stroke-width="1" opacity=".55"/><rect x="10" y="10" width="6" height="6" fill="currentColor" opacity=".85"/></svg>
+      <span class="brand-text"><b>CXMT · Plan Estratégico</b><span>2027–2031</span></span>
+    </a>
+    <nav class="nav" aria-label="Secciones del plan">
+      <a href="#inicio">Inicio</a>
+      <a href="#empresa">Empresa</a>
+      <a href="#filosofia">Filosofía</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#matrices">Matrices</a>
+      <a href="#foda">FODA</a>
+      <a href="#ajuste">Ajuste</a>
+      <a href="#mpec">MPEC</a>
+      <a href="#objetivos">Objetivos</a>
+      <a href="#implementacion">Implementación</a>
+      <a href="#cierre">Cierre</a>
+    </nav>
+  </div>
+</header>
 
-            <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#actividades">Actividades</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#logros">Logros</a></li>
-                <li><a href="#equipo">Equipo</a></li>
-                <li><a href="#galeria">Galería</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </nav>
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-logos">
+          <span class="logo-tile"><img src="img/escudo.png" alt="Escudo de la Universidad Nacional de San Antonio Abad del Cusco"></span>
+          <span class="logo-tile"><img src="img/logo.png" alt="Logotipo de la Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica"></span>
+          <span class="logo-tile logo-tile--wide"><img src="img/cxmt_logo.png" alt="Logotipo de ChangXin Memory Technologies (CXMT)"></span>
+        </div>
+        <p class="eyebrow"><i></i>UNSAAC · Ingeniería Informática y de Sistemas · Planeamiento y Dirección Estratégica de TI</p>
+        <h1>Plan Estratégico<span class="h1-sub">ChangXin Memory Technologies <span class="tag-chip">CXMT</span></span></h1>
+        <p class="hero-lead">Cómo el principal fabricante chino de memorias DRAM puede cerrar su brecha tecnológica, blindar su cadena de suministro y pasar de competir por precio a competir por tecnología. Horizonte <strong style="color:#fff;font-weight:600">2027–2031</strong>.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#empresa">Explorar el plan
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="main.pdf" target="_blank" rel="noopener">Documento PDF</a>
+          <a class="btn btn-ghost" href="presentacion.pdf" target="_blank" rel="noopener">Diapositivas</a>
+        </div>
+        <dl class="hero-meta">
+          <div><dt>Asignatura</dt><dd>Planeamiento y Dirección Estratégica de TI</dd></div>
+          <div><dt>Docente</dt><dd>Dennis Iván Candia Oviedo</dd></div>
+          <div><dt>Estudiantes</dt><dd>Sullca Aquino, José Antonio · Sánchez Chacón, Elbert César · Coscco Chahua, Yeyson Emerson</dd></div>
+        </dl>
+      </div>
+
+      <figure class="wafer">
+        <svg viewBox="0 0 420 420" role="img" aria-label="Ilustración de una oblea de silicio con una retícula de chips y celdas resaltadas" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="waferClip"><circle cx="210" cy="210" r="176"/></clipPath>
+            <radialGradient id="waferGlow" cx="35%" cy="30%" r="82%">
+              <stop offset="0%" stop-color="#2E8BEF" stop-opacity=".38"/>
+              <stop offset="55%" stop-color="#0E2B52" stop-opacity=".06"/>
+              <stop offset="100%" stop-color="#07162C" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="dieGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M22 0H0V22" fill="none" stroke="rgba(148,190,255,.24)" stroke-width=".8"/>
+            </pattern>
+          </defs>
+          <circle cx="210" cy="210" r="196" class="w-ring"/>
+          <circle cx="210" cy="210" r="176" class="w-disc"/>
+          <g clip-path="url(#waferClip)">
+            <rect x="34" y="34" width="352" height="352" fill="url(#dieGrid)"/>
+            <rect x="177" y="133" width="20" height="20" class="w-die-on"/>
+            <rect x="199" y="133" width="20" height="20" class="w-die-on"/>
+            <rect x="221" y="133" width="20" height="20" class="w-die-hot"/>
+            <rect x="155" y="155" width="20" height="20" class="w-die-on"/>
+            <rect x="177" y="155" width="20" height="20" class="w-die-hot"/>
+            <rect x="199" y="155" width="20" height="20" class="w-die-on"/>
+            <rect x="221" y="155" width="20" height="20" class="w-die-on"/>
+            <rect x="243" y="155" width="20" height="20" class="w-die-on"/>
+            <rect x="177" y="177" width="20" height="20" class="w-die-on"/>
+            <rect x="199" y="177" width="20" height="20" class="w-die-on"/>
+            <rect x="221" y="177" width="20" height="20" class="w-die-on"/>
+            <rect x="199" y="199" width="20" height="20" class="w-die-hot"/>
+            <rect x="221" y="199" width="20" height="20" class="w-die-on"/>
+            <rect x="243" y="199" width="20" height="20" class="w-die-on"/>
+            <rect x="221" y="221" width="20" height="20" class="w-die-on"/>
+          </g>
+          <circle cx="210" cy="210" r="72" class="w-ring2"/>
+          <circle cx="210" cy="386" r="5" fill="rgba(148,190,255,.55)"/>
+        </svg>
+        <figcaption>Oblea de silicio · retícula de circuitos integrados</figcaption>
+      </figure>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-k">Matriz EFE</span><span class="stat-v">2.65</span><span class="stat-d">Factor externo · sobre el promedio de 2.50</span></div>
+      <div class="stat"><span class="stat-k">Matriz EFI</span><span class="stat-v">2.53</span><span class="stat-d">Factor interno · posición interna promedio</span></div>
+      <div class="stat"><span class="stat-k">MPC · CXMT</span><span class="stat-v">2.35</span><span class="stat-d">4.º lugar frente a Samsung, SK hynix y Micron</span></div>
+      <div class="stat"><span class="stat-k">MPEC · E1</span><span class="stat-v">6.46</span><span class="stat-d">Desarrollo de productos, estrategia más atractiva</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 01 EMPRESA ============================ -->
+<section class="section" id="empresa">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">01</span> Características generales</p>
+      <h2>Una empresa joven en el centro de la industria china de semiconductores</h2>
+      <p class="sec-lead">ChangXin Memory Technologies (CXMT) investiga, desarrolla y fabrica memorias DRAM en Hefei (Anhui). Es el primer fabricante de DRAM de China y el cuarto del mundo, con cerca del 10 % de los ingresos globales del mercado.</p>
     </header>
 
+    <div class="profile-grid">
+      <div class="prose">
+        <p><strong>ChangXin Memory Technologies (CXMT)</strong> es una empresa china fundada en <strong>2016</strong> y especializada en la investigación, el desarrollo y la fabricación de memorias DRAM (<em>Dynamic Random Access Memory</em>). Las DRAM almacenan temporalmente los datos que usan los procesadores al ejecutar programas y se emplean en computadoras, portátiles, servidores, teléfonos inteligentes y otros dispositivos electrónicos.</p>
+        <p>CXMT produce memorias para distintos segmentos del mercado, entre ellos las familias <strong>DDR4/DDR5</strong> y <strong>LPDDR4X/LPDDR5X</strong>, y trabaja en nuevas generaciones como LPDDR6 y HBM. Según su prospecto de salida a bolsa, cuenta con unos <strong>13 858 trabajadores</strong> y destinó el <strong>33 %</strong> de sus ingresos acumulados entre 2022 y el primer semestre de 2025 a investigación y desarrollo. En <strong>julio de 2026</strong> comenzó a cotizar en el <em>STAR Market</em> de la Bolsa de Shanghái.</p>
+        <p>Su importancia estratégica se vincula con los esfuerzos de China por fortalecer su industria nacional de semiconductores y reducir su dependencia de proveedores extranjeros.</p>
+        <h3 class="subhead" style="margin-top:26px">Potencialidades</h3>
+        <ul class="pot-list">
+          <li><span class="pot-n">01</span><span><b>Crecimiento de la demanda:</b> expansión de centros de datos, IA y dispositivos electrónicos.</span></li>
+          <li><span class="pot-n">02</span><span><b>Especialización tecnológica:</b> enfoque en DRAM y capacidades productivas específicas.</span></li>
+          <li><span class="pot-n">03</span><span><b>Mercado interno amplio:</b> industria china de electrónica, computadoras y servidores.</span></li>
+          <li><span class="pot-n">04</span><span><b>Investigación y desarrollo:</b> innovación en rendimiento, eficiencia y competitividad.</span></li>
+          <li><span class="pot-n">05</span><span><b>Expansión productiva:</b> el aumento de capacidad favorece su participación de mercado.</span></li>
+          <li><span class="pot-n">06</span><span><b>Importancia estratégica nacional:</b> objetivo de autonomía tecnológica china.</span></li>
+        </ul>
+      </div>
 
-    <!-- ==================== HERO / INICIO ==================== -->
-    <main>
+      <aside class="panel">
+        <p class="k">Ficha técnica</p>
+        <dl class="spec-list">
+          <div><dt>Fundación</dt><dd>2016</dd></div>
+          <div><dt>País</dt><dd>China</dd></div>
+          <div><dt>Provincia</dt><dd>Anhui</dd></div>
+          <div><dt>Ciudad</dt><dd>Hefei · Zona de Desarrollo Económico y Tecnológico</dd></div>
+          <div><dt>Dirección</dt><dd>N.º 388 de la avenida Xingye, Parque Industrial del Aeropuerto, Hefei, Anhui</dd></div>
+          <div><dt>Filiales</dt><dd>Opera también a través de filiales en Beijing</dd></div>
+          <div><dt>Portafolio</dt><dd>DDR4/DDR5 · LPDDR4X/LPDDR5X · en desarrollo LPDDR6 y HBM</dd></div>
+          <div><dt>Trabajadores</dt><dd>13 858</dd></div>
+          <div><dt>I+D</dt><dd>33 % de ingresos acumulados 2022–1S 2025</dd></div>
+          <div><dt>Bolsa</dt><dd>STAR Market, Bolsa de Shanghái (julio 2026)</dd></div>
+          <div><dt>Capacidad</dt><dd>≈ 320 000 obleas por mes</dd></div>
+          <div><dt>Posición</dt><dd>1.º de China · 4.º mundial · ≈ 10 % de ingresos de DRAM</dd></div>
+        </dl>
+      </aside>
+    </div>
 
-        <section id="inicio">
-
-            <div>
-                <p>ASSOCIATION OF SOFTWARE DEVELOPERS</p>
-
-                <h1>ASDU</h1>
-
-                <h2>
-                    Desarrollo. Investigación. Conocimiento.
-                </h2>
-
-                <p>
-                    Círculo de estudios universitario de la Universidad Nacional
-                    de San Antonio Abad del Cusco dedicado al desarrollo de
-                    software y la formación tecnológica.
-                </p>
-
-                <div>
-                    <a href="#nosotros">Conócenos</a>
-                    <a href="#proyectos">Ver proyectos</a>
-                </div>
+    <h3 class="subhead">Infraestructura y organización</h3>
+    <div class="grid g2">
+      <div class="panel">
+        <h3>Componentes de la infraestructura</h3>
+        <p class="p">Las operaciones de un fabricante de semiconductores exigen instalaciones especializadas para producir circuitos integrados y desarrollar nuevas tecnologías de memoria.</p>
+        <div class="chiprow">
+          <span class="tag tag--acc">Plantas de fabricación (fabs)</span>
+          <span class="tag tag--acc">Salas limpias</span>
+          <span class="tag tag--acc">Equipos de fotolitografía</span>
+          <span class="tag tag--acc">Deposición y grabado</span>
+          <span class="tag tag--acc">Inspección y medición</span>
+          <span class="tag tag--acc">Equipos de prueba</span>
+          <span class="tag tag--acc">Laboratorios de I+D</span>
+        </div>
+        <p class="p" style="margin-top:14px">Las fabs producen chips sobre obleas de 300 mm en ambientes con niveles estrictos de limpieza.</p>
+      </div>
+      <div class="panel">
+        <h3>Estructura funcional de referencia</h3>
+        <p class="p">Once áreas intervienen en las operaciones de CXMT. La tabla muestra sus funciones principales; es una estructura funcional de referencia y no el organigrama oficial.</p>
+        <details>
+          <summary>Ver las 11 áreas funcionales</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>Área</th><th>Funciones principales</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Dirección general</b></td><td>Establece objetivos, define estrategias y supervisa las operaciones.</td></tr>
+                  <tr><td><b>Investigación y desarrollo</b></td><td>Investiga nuevas tecnologías de memoria y mejora los diseños existentes.</td></tr>
+                  <tr><td><b>Ingeniería de semiconductores</b></td><td>Desarrolla, evalúa y optimiza los procesos de fabricación.</td></tr>
+                  <tr><td><b>Producción</b></td><td>Supervisa la fabricación de chips y el cumplimiento de los objetivos productivos.</td></tr>
+                  <tr><td><b>Control de calidad</b></td><td>Verifica el cumplimiento de especificaciones técnicas y estándares de calidad.</td></tr>
+                  <tr><td><b>Mantenimiento</b></td><td>Conserva los equipos y garantiza su funcionamiento adecuado.</td></tr>
+                  <tr><td><b>Logística y abastecimiento</b></td><td>Gestiona la adquisición de materiales, suministros y el flujo de productos.</td></tr>
+                  <tr><td><b>Comercialización y ventas</b></td><td>Gestiona las relaciones con clientes y las oportunidades de mercado.</td></tr>
+                  <tr><td><b>Finanzas y administración</b></td><td>Administra presupuestos, inversiones, costos y recursos económicos.</td></tr>
+                  <tr><td><b>Recursos humanos</b></td><td>Gestiona la contratación, capacitación y desarrollo del personal.</td></tr>
+                  <tr><td><b>Tecnologías de información</b></td><td>Administra los sistemas informáticos, los sistemas de manufactura y la infraestructura digital.</td></tr>
+                </tbody>
+              </table>
             </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div>
-                <!-- Espacio para logo / imagen principal -->
-                <img src="assets/images/asdu-logo.png"
-                    alt="Logo de ASDU">
+<!-- ============================ 02 FILOSOFÍA ============================ -->
+<section class="section section--alt" id="filosofia">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">02</span> Plan estratégico · Etapa filosófica</p>
+      <h2>Visión, misión, valores y políticas</h2>
+      <p class="sec-lead">La visión y la misión son las declaradas por CXMT en su prospecto de salida a bolsa (traducción propia). Los valores y las políticas son propuestas de este plan.</p>
+    </header>
+
+    <div class="quote-grid">
+      <div class="quote-card">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote>Convertirse en una empresa de memorias semiconductoras con tecnología líder y éxito comercial.</blockquote>
+        <p><b>Visión.</b> Breve y de largo plazo: combina el liderazgo tecnológico, que exige cerrar la brecha con los líderes del sector, con la viabilidad comercial de la empresa.</p>
+      </div>
+      <div class="quote-card quote-card--accent">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote>Empoderar a la sociedad de la información con tecnología de memoria y mejorar la vida humana.</blockquote>
+        <p><b>Misión.</b> El plan la complementa con una formulación operativa: desarrollar y fabricar soluciones de memoria semiconductora mediante investigación, innovación y mejora continua de los procesos productivos, para atender a los fabricantes de servidores, computadoras y dispositivos móviles.</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">Valores propuestos</h3>
+    <div class="values">
+      <div class="value"><b>Innovación</b><span>Promover la investigación y el desarrollo de tecnologías de memoria.</span></div>
+      <div class="value"><b>Calidad</b><span>Garantizar que los productos cumplan las especificaciones técnicas requeridas.</span></div>
+      <div class="value"><b>Integridad</b><span>Actuar con responsabilidad y transparencia en las actividades empresariales.</span></div>
+      <div class="value"><b>Excelencia</b><span>Buscar mejoras continuas en los procesos productivos.</span></div>
+      <div class="value"><b>Responsabilidad</b><span>Gestionar adecuadamente los recursos humanos, tecnológicos y materiales.</span></div>
+      <div class="value"><b>Trabajo en equipo</b><span>Fomentar la cooperación entre las áreas técnicas y administrativas.</span></div>
+    </div>
+
+    <h3 class="subhead">Políticas propuestas</h3>
+    <ol class="policy-list">
+      <li><b>Innovación tecnológica:</b> promover la investigación y el desarrollo de nuevas generaciones de memorias.</li>
+      <li><b>Calidad:</b> establecer controles que verifiquen rendimiento y confiabilidad de los productos.</li>
+      <li><b>Eficiencia productiva:</b> optimizar materiales, energía, equipos e infraestructura.</li>
+      <li><b>Desarrollo del personal:</b> fomentar la capacitación técnica y la actualización profesional.</li>
+      <li><b>Abastecimiento:</b> fortalecer la gestión de proveedores y reducir riesgos de suministro.</li>
+      <li><b>Cumplimiento normativo:</b> respetar las regulaciones comerciales, industriales, ambientales y de exportación.</li>
+      <li><b>Competitividad:</b> analizar las tendencias del mercado y desarrollar productos que respondan a los clientes.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 03 DIAGNÓSTICO ============================ -->
+<section class="section" id="diagnostico">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">03</span> Auditoría externa e interna</p>
+      <h2>El entorno ofrece una demanda histórica; la posición interna todavía es promedio</h2>
+      <p class="sec-lead">La auditoría externa examina las condiciones del entorno; la interna, los recursos y capacidades de la empresa. De aquí salen los 20 factores clave que alimentan todas las matrices.</p>
+    </header>
+
+    <div class="grid g2">
+      <article class="quad quad--good">
+        <h3><span class="q-dot"></span>Oportunidades <span class="q-count">O1–O5</span></h3>
+        <ul class="factors">
+          <li><span class="code">O1</span><span><b>Crecimiento de la demanda de memoria:</b> la inteligencia artificial, los centros de datos y la nube aumentan las necesidades de memoria de alto rendimiento.</span></li>
+          <li><span class="code">O2</span><span><b>Expansión del mercado electrónico chino:</b> la demanda nacional de computadoras, teléfonos y dispositivos favorece la comercialización local.</span></li>
+          <li><span class="code">O3</span><span><b>Políticas de apoyo a la industria nacional:</b> iniciativas para fortalecer la industria china de semiconductores.</span></li>
+          <li><span class="code">O4</span><span><b>Nuevas generaciones de memoria:</b> evolución de DDR5, LPDDR5X y LPDDR6 hacia nuevos segmentos.</span></li>
+          <li><span class="code">O5</span><span><b>Sustitución de importaciones:</b> los fabricantes chinos buscan proveedores locales de memoria.</span></li>
+        </ul>
+      </article>
+
+      <article class="quad quad--bad">
+        <h3><span class="q-dot"></span>Amenazas <span class="q-count">A1–A5</span></h3>
+        <ul class="factors">
+          <li><span class="code">A1</span><span><b>Competencia internacional:</b> Samsung, SK hynix y Micron tienen amplia experiencia, capacidad y presencia mundial.</span></li>
+          <li><span class="code">A2</span><span><b>Restricciones tecnológicas y comerciales:</b> el acceso a equipos, tecnologías y suministros avanzados está limitado.</span></li>
+          <li><span class="code">A3</span><span><b>Volatilidad de los precios:</b> los ciclos de oferta y demanda de DRAM provocan fluctuaciones de precios y márgenes.</span></li>
+          <li><span class="code">A4</span><span><b>Elevados costos de inversión:</b> infraestructura, maquinaria, talento especializado e investigación.</span></li>
+          <li><span class="code">A5</span><span><b>Rápida obsolescencia tecnológica:</b> los cambios constantes obligan a invertir de forma continua.</span></li>
+        </ul>
+      </article>
+
+      <article class="quad quad--good">
+        <h3><span class="q-dot"></span>Fortalezas <span class="q-count">F1–F5</span></h3>
+        <ul class="factors">
+          <li><span class="code">F1</span><span><b>Especialización en memorias DRAM:</b> portafolio con DDR5, LPDDR5X y LPDDR6.</span></li>
+          <li><span class="code">F2</span><span><b>Fuerte inversión en I+D:</b> cerca del 24 % de los ingresos en el primer semestre de 2025 (33 % acumulado 2022–1S 2025).</span></li>
+          <li><span class="code">F3</span><span><b>Expansión de la capacidad productiva:</b> alrededor de 320 000 obleas por mes.</span></li>
+          <li><span class="code">F4</span><span><b>Liderazgo en el mercado chino:</b> primer fabricante de DRAM de China y cuarto del mundo, con cerca del 10 % de los ingresos.</span></li>
+          <li><span class="code">F5</span><span><b>Respaldo estatal y solidez financiera:</b> apoyo de inversionistas estatales y recursos obtenidos en su salida a bolsa.</span></li>
+        </ul>
+      </article>
+
+      <article class="quad quad--bad">
+        <h3><span class="q-dot"></span>Debilidades <span class="q-count">D1–D5</span></h3>
+        <ul class="factors">
+          <li><span class="code">D1</span><span><b>Menor trayectoria internacional:</b> empresa más reciente, aún construye su reconocimiento global.</span></li>
+          <li><span class="code">D2</span><span><b>Brecha tecnológica:</b> fabrica sin litografía EUV y con un mayor costo por bit que los líderes.</span></li>
+          <li><span class="code">D3</span><span><b>Dependencia de equipos extranjeros:</b> exposición a las restricciones de exportación.</span></li>
+          <li><span class="code">D4</span><span><b>Altas necesidades de capital:</b> mantener y ampliar las fábricas exige inversiones sostenidas.</span></li>
+          <li><span class="code">D5</span><span><b>Concentración en clientes chinos:</b> presencia todavía escasa en mercados internacionales.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 04 MATRICES EFE EFI MPC ============================ -->
+<section class="section section--alt" id="matrices">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">04</span> Etapa de aportación de información</p>
+      <h2>EFE, EFI y MPC: la empresa vista desde fuera, desde dentro y frente a sus rivales</h2>
+      <p class="sec-lead">En las matrices EFE y EFI cada factor recibe un peso (los pesos suman 1.00) y una calificación de 1 a 4; el total ponderado se mueve entre 1.0 y 4.0, con promedio de 2.50. La MPC compara a CXMT con Samsung, SK hynix y Micron.</p>
+    </header>
+
+    <div class="grid g2">
+      <!-- EFE -->
+      <article class="panel">
+        <div class="score-top">
+          <span class="k">Matriz EFE · factor externo</span>
+          <span class="badge badge--good">Sobre el promedio</span>
+        </div>
+        <div class="score-row"><span class="score-num">2.65</span><span class="score-of">/ 4.00</span></div>
+        <div class="meter" role="img" aria-label="Puntaje EFE de 2.65 sobre 4.00; el promedio es 2.50">
+          <span class="meter-fill" style="width:66.25%"></span>
+          <span class="meter-mid" style="left:62.5%"></span>
+        </div>
+        <div class="meter-scale"><span>1.0</span><span>2.50 promedio</span><span>4.0</span></div>
+        <dl class="kv">
+          <div><dt>Oportunidades</dt><dd>2.00</dd></div>
+          <div><dt>Amenazas</dt><dd>0.65</dd></div>
+        </dl>
+        <p class="p">CXMT responde de forma relativamente favorable a los factores externos. Sus principales oportunidades son la demanda de memoria para IA, la expansión del mercado chino y el apoyo a la industria nacional. Pesan en contra la competencia (A1), las restricciones tecnológicas (A2) y los elevados costos de fabricación (A4).</p>
+        <p class="p"><b>Lectura:</b> aprovechar el crecimiento del mercado para ampliar capacidad, invertir en I+D y mejorar la competitividad tecnológica.</p>
+        <details>
+          <summary>Ver los 10 factores externos ponderados</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>Cód.</th><th>Factor externo clave</th><th class="num">Peso</th><th class="num">Cal.</th><th class="num">Ponderado</th></tr></thead>
+                <tbody>
+                  <tr class="group"><td colspan="5">Oportunidades</td></tr>
+                  <tr><td class="code-cell">O1</td><td>Crecimiento de la demanda de memorias para IA y centros de datos</td><td class="num">0.15</td><td class="num">4</td><td class="num">0.60</td></tr>
+                  <tr><td class="code-cell">O2</td><td>Expansión del mercado chino de computadoras y dispositivos electrónicos</td><td class="num">0.10</td><td class="num">4</td><td class="num">0.40</td></tr>
+                  <tr><td class="code-cell">O3</td><td>Políticas de apoyo al desarrollo de la industria china de semiconductores</td><td class="num">0.10</td><td class="num">4</td><td class="num">0.40</td></tr>
+                  <tr><td class="code-cell">O4</td><td>Desarrollo de nuevas generaciones de memorias DRAM, como DDR5 y LPDDR5X</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td></tr>
+                  <tr><td class="code-cell">O5</td><td>Oportunidad de sustituir memorias importadas por productos de fabricación nacional</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td></tr>
+                  <tr class="group"><td colspan="5">Amenazas</td></tr>
+                  <tr><td class="code-cell">A1</td><td>Competencia de Samsung, SK hynix y Micron en el mercado mundial de memorias</td><td class="num">0.15</td><td class="num">1</td><td class="num">0.15</td></tr>
+                  <tr><td class="code-cell">A2</td><td>Restricciones comerciales y tecnológicas que dificultan el acceso a equipos avanzados</td><td class="num">0.10</td><td class="num">1</td><td class="num">0.10</td></tr>
+                  <tr><td class="code-cell">A3</td><td>Fluctuaciones de precios y ciclos de oferta y demanda de memorias DRAM</td><td class="num">0.08</td><td class="num">2</td><td class="num">0.16</td></tr>
+                  <tr><td class="code-cell">A4</td><td>Elevados costos de inversión y modernización de las fábricas de semiconductores</td><td class="num">0.07</td><td class="num">2</td><td class="num">0.14</td></tr>
+                  <tr><td class="code-cell">A5</td><td>Rápida evolución tecnológica de la industria y riesgo de quedar rezagada</td><td class="num">0.05</td><td class="num">2</td><td class="num">0.10</td></tr>
+                  <tr class="total"><td></td><td>TOTAL</td><td class="num">1.00</td><td></td><td class="num">2.65</td></tr>
+                </tbody>
+              </table>
             </div>
-
-        </section>
-
-
-        <!-- ==================== NOSOTROS ==================== -->
-        <section id="nosotros">
-
-            <header>
-                <p>CONÓCENOS</p>
-                <h2>¿Quiénes somos?</h2>
-            </header>
-
-            <article>
-
-                <p>
-                    La Association of Software Developers UNSAAC (ASDU) es un
-                    círculo de estudios universitario orientado al aprendizaje,
-                    desarrollo y aplicación de conocimientos relacionados con
-                    la programación, la ingeniería de software y las tecnologías
-                    de la información.
-                </p>
-
-                <p>
-                    ASDU promueve la formación continua de sus integrantes
-                    mediante el desarrollo de proyectos tecnológicos, la
-                    participación en concursos y hackatones, la organización
-                    de actividades académicas y la colaboración entre estudiantes
-                    interesados en el desarrollo de software.
-                </p>
-
-                <p>
-                    También busca contribuir a la formación de nuevos estudiantes
-                    mediante cursos, mentorías e iniciativas de inducción.
-                </p>
-
-            </article>
-
-
-            <!-- Información institucional -->
-            <article>
-
-                <h3>Información institucional</h3>
-
-                <dl>
-                    <dt>Nombre completo</dt>
-                    <dd>Association of Software Developers UNSAAC</dd>
-
-                    <dt>Sigla</dt>
-                    <dd>ASDU</dd>
-
-                    <dt>Institución</dt>
-                    <dd>Universidad Nacional de San Antonio Abad del Cusco</dd>
-
-                    <dt>Escuela Profesional</dt>
-                    <dd>Ingeniería Informática y de Sistemas</dd>
-
-                    <dt>Tipo de organización</dt>
-                    <dd>Círculo de estudios universitario</dd>
-
-                    <dt>Área principal</dt>
-                    <dd>Desarrollo de software</dd>
-
-                    <dt>Áreas complementarias</dt>
-                    <dd>Inteligencia Artificial, Ciberseguridad y Análisis de Datos</dd>
-
-                    <dt>Año de creación</dt>
-                    <dd>2024</dd>
-
-                    <dt>Número de integrantes</dt>
-                    <dd>11</dd>
-
-                    <dt>Docente responsable</dt>
-                    <dd>William Zamalloa Paro</dd>
-                </dl>
-
-            </article>
-
-        </section>
-
-
-        <!-- ==================== MISIÓN VISIÓN VALORES ==================== -->
-        <section id="mision-vision">
-
-            <header>
-                <p>NUESTRA IDENTIDAD</p>
-                <h2>Misión, visión y valores</h2>
-            </header>
-
-            <article>
-
-                <h3>Misión</h3>
-
-                <p>
-                    Desarrollar proyectos de software de alta calidad que mejoren
-                    la calidad de vida de la ciudadanía, mediante soluciones
-                    innovadoras y tecnológicas que aborden las necesidades
-                    sociales y ambientales.
-                </p>
-
-                <p>
-                    Investigar y compartir conocimientos sobre el desarrollo
-                    de software para distintos dispositivos utilizando tecnologías
-                    modernas y en tendencia.
-                </p>
-
-            </article>
-
-
-            <article>
-
-                <h3>Visión</h3>
-
-                <p>
-                    Ser reconocidos como líderes en el desarrollo de proyectos
-                    de software con impacto social, impulsando el progreso de
-                    la comunidad mediante soluciones tecnológicas sostenibles
-                    y accesibles para todos.
-                </p>
-
-            </article>
-
-
-            <article>
-
-                <h3>Valores</h3>
-
-                <ul>
-                    <li>
-                        <strong>Colaboración</strong>
-                        <p>
-                            Fomentar el trabajo en equipo y el intercambio
-                            de conocimientos.
-                        </p>
-                    </li>
-
-                    <li>
-                        <strong>Aprendizaje continuo</strong>
-                        <p>
-                            Promover la actualización constante de las
-                            competencias técnicas.
-                        </p>
-                    </li>
-
-                    <li>
-                        <strong>Innovación</strong>
-                        <p>
-                            Impulsar soluciones tecnológicas para problemas reales.
-                        </p>
-                    </li>
-
-                    <li>
-                        <strong>Responsabilidad</strong>
-                        <p>
-                            Desarrollar actividades con compromiso y profesionalismo.
-                        </p>
-                    </li>
-
-                    <li>
-                        <strong>Comunidad</strong>
-                        <p>
-                            Compartir conocimientos y contribuir a la formación
-                            de otros estudiantes.
-                        </p>
-                    </li>
-                </ul>
-
-            </article>
-
-        </section>
-
-
-        <!-- ==================== OBJETIVOS ==================== -->
-        <section id="objetivos">
-
-            <header>
-                <p>LO QUE BUSCAMOS</p>
-                <h2>Objetivos</h2>
-            </header>
-
-            <article>
-
-                <h3>Objetivo general</h3>
-
-                <p>
-                    Fortalecer las competencias de los estudiantes universitarios
-                    en desarrollo de software mediante experiencias prácticas,
-                    proyectos colaborativos, actividades formativas y participación
-                    en eventos tecnológicos.
-                </p>
-
-            </article>
-
-
-            <article>
-
-                <h3>Objetivos específicos</h3>
-
-                <ol>
-                    <li>
-                        Promover el aprendizaje de lenguajes de programación,
-                        herramientas y metodologías de desarrollo de software.
-                    </li>
-
-                    <li>
-                        Diseñar y desarrollar proyectos tecnológicos que permitan
-                        aplicar los conocimientos adquiridos.
-                    </li>
-
-                    <li>
-                        Fomentar la participación en concursos, hackatones y
-                        competencias relacionadas con la tecnología.
-                    </li>
-
-                    <li>
-                        Organizar cursos, mentorías y actividades de inducción.
-                    </li>
-
-                    <li>
-                        Impulsar la colaboración y el intercambio de conocimientos.
-                    </li>
-
-                    <li>
-                        Ampliar oportunidades de especialización en ciberseguridad
-                        y otras disciplinas tecnológicas.
-                    </li>
-
-                    <li>
-                        Establecer vínculos de colaboración académica con docentes,
-                        profesionales, instituciones y comunidades tecnológicas.
-                    </li>
-                </ol>
-
-            </article>
-
-        </section>
-
-
-        <!-- ==================== ACTIVIDADES ==================== -->
-        <section id="actividades">
-
-            <header>
-                <p>LO QUE HACEMOS</p>
-                <h2>Actividades</h2>
-            </header>
-
-
-            <article>
-
-                <h3>Desarrollo de proyectos de software</h3>
-
-                <p>
-                    Participamos en el diseño y desarrollo de proyectos
-                    tecnológicos que permiten aplicar conocimientos de
-                    programación, diseño de sistemas, bases de datos y
-                    otras áreas de la ingeniería de software.
-                </p>
-
-            </article>
-
-
-            <article>
-
-                <h3>Concursos y hackatones</h3>
-
-                <p>
-                    Promovemos la participación en concursos, hackatones
-                    y eventos tecnológicos para demostrar conocimientos,
-                    desarrollar soluciones en equipo y afrontar desafíos
-                    de innovación.
-                </p>
-
-            </article>
-
-
-            <article>
-
-                <h3>Cursos y mentorías</h3>
-
-                <p>
-                    Desarrollamos actividades educativas dirigidas a estudiantes
-                    interesados en aprender programación y desarrollo de software.
-                </p>
-
-                <ul>
-                    <li>Curso de Python</li>
-                    <li>Curso general de desarrollo web</li>
-                    <li>Mentorías de programación</li>
-                </ul>
-
-            </article>
-
-
-            <article>
-
-                <h3>Inducción universitaria</h3>
-
-                <p>
-                    Realizamos actividades dirigidas a estudiantes que comienzan
-                    su formación universitaria, acercándolos al entorno tecnológico
-                    y a las oportunidades de aprendizaje.
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- ==================== PROYECTOS ==================== -->
-        <section id="proyectos">
-
-            <header>
-                <p>PORTAFOLIO</p>
-                <h2>Proyectos destacados</h2>
-            </header>
-
-            <div>
-
-                <article>
-                    <h3>Bunker</h3>
-                    <p>Repositorio Académico UNSAAC</p>
-                    <span>Finalizado</span>
-                </article>
-
-                <article>
-                    <h3>ScheduleApp</h3>
-                    <p>Generación de horarios automáticos con IA</p>
-                    <span>Finalizado</span>
-                </article>
-
-                <article>
-                    <h3>Botón de Pánico</h3>
-                    <p>Proyecto FUC</p>
-                    <span>En proceso</span>
-                </article>
-
-                <article>
-                    <h3>App Test de Psicología</h3>
-                    <p>Aplicación para evaluación psicológica</p>
-                    <span>En proceso</span>
-                </article>
-
-                <article>
-                    <h3>Landing Page SODU</h3>
-                    <p>Landing Page para el círculo SODU - Derecho</p>
-                    <span>En pausa</span>
-                </article>
-
+          </div>
+        </details>
+      </article>
+
+      <!-- EFI -->
+      <article class="panel">
+        <div class="score-top">
+          <span class="k">Matriz EFI · factor interno</span>
+          <span class="badge badge--good">Sobre el promedio</span>
+        </div>
+        <div class="score-row"><span class="score-num">2.53</span><span class="score-of">/ 4.00</span></div>
+        <div class="meter" role="img" aria-label="Puntaje EFI de 2.53 sobre 4.00; el promedio es 2.50">
+          <span class="meter-fill" style="width:63.25%"></span>
+          <span class="meter-mid" style="left:62.5%"></span>
+        </div>
+        <div class="meter-scale"><span>1.0</span><span>2.50 promedio</span><span>4.0</span></div>
+        <dl class="kv">
+          <div><dt>Fortalezas</dt><dd>1.80</dd></div>
+          <div><dt>Debilidades</dt><dd>0.73</dd></div>
+        </dl>
+        <p class="p">La posición interna es promedio. Fortalezas: la inversión en I+D, la especialización en DRAM y el respaldo financiero obtenido en la salida a bolsa. Debilidades críticas: la brecha tecnológica (D2) y la dependencia de equipos extranjeros (D3).</p>
+        <p class="p"><b>Lectura:</b> usar los recursos financieros y la capacidad de I+D para reducir la brecha tecnológica y asegurar la cadena de suministro.</p>
+        <details>
+          <summary>Ver los 10 factores internos ponderados</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>Cód.</th><th>Factor interno clave</th><th class="num">Peso</th><th class="num">Cal.</th><th class="num">Ponderado</th></tr></thead>
+                <tbody>
+                  <tr class="group"><td colspan="5">Fortalezas</td></tr>
+                  <tr><td class="code-cell">F1</td><td>Especialización en memorias DRAM, con un portafolio que incluye DDR5, LPDDR5X y LPDDR6</td><td class="num">0.10</td><td class="num">4</td><td class="num">0.40</td></tr>
+                  <tr><td class="code-cell">F2</td><td>Inversión sostenida en investigación y desarrollo (cerca del 24 % de sus ingresos en el primer semestre de 2025)</td><td class="num">0.12</td><td class="num">4</td><td class="num">0.48</td></tr>
+                  <tr><td class="code-cell">F3</td><td>Rápida expansión de la capacidad de fabricación (alrededor de 320 000 obleas por mes)</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td></tr>
+                  <tr><td class="code-cell">F4</td><td>Primer fabricante de DRAM de China y cuarto a nivel mundial, con cerca del 10 % de los ingresos del mercado</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td></tr>
+                  <tr><td class="code-cell">F5</td><td>Respaldo estatal y solidez financiera tras su salida a bolsa en julio de 2026</td><td class="num">0.08</td><td class="num">4</td><td class="num">0.32</td></tr>
+                  <tr class="group"><td colspan="5">Debilidades</td></tr>
+                  <tr><td class="code-cell">D1</td><td>Menor trayectoria y reconocimiento internacional frente a los fabricantes líderes</td><td class="num">0.08</td><td class="num">2</td><td class="num">0.16</td></tr>
+                  <tr><td class="code-cell">D2</td><td>Brecha tecnológica: fabricación sin litografía EUV y mayor costo por bit que los líderes</td><td class="num">0.15</td><td class="num">1</td><td class="num">0.15</td></tr>
+                  <tr><td class="code-cell">D3</td><td>Dependencia de equipos extranjeros expuestos a restricciones de exportación</td><td class="num">0.12</td><td class="num">1</td><td class="num">0.12</td></tr>
+                  <tr><td class="code-cell">D4</td><td>Altas necesidades de capital para mantener y ampliar las fábricas</td><td class="num">0.07</td><td class="num">2</td><td class="num">0.14</td></tr>
+                  <tr><td class="code-cell">D5</td><td>Escasa presencia en mercados internacionales y alta concentración en clientes chinos</td><td class="num">0.08</td><td class="num">2</td><td class="num">0.16</td></tr>
+                  <tr class="total"><td></td><td>TOTAL</td><td class="num">1.00</td><td></td><td class="num">2.53</td></tr>
+                </tbody>
+              </table>
             </div>
-
-        </section>
-
-
-        <!-- ==================== LOGROS ==================== -->
-        <section id="logros">
-
-            <header>
-                <p>RESULTADOS</p>
-                <h2>Logros y reconocimientos</h2>
-            </header>
-
-            <div>
-
-                <article>
-                    <strong>1er Lugar</strong>
-                    <h3>Buenas Prácticas de Calidad UNSAAC</h3>
-                    <p>Categoría A - 2024</p>
-                </article>
-
-                <article>
-                    <strong>1er Lugar</strong>
-                    <h3>Buenas Prácticas de Calidad UNSAAC</h3>
-                    <p>Categoría B - 2024</p>
-                </article>
-
-                <article>
-                    <strong>2do Lugar Regional</strong>
-                    <h3>Hackathon SpaceApp NASA</h3>
-                    <p>Universidad Continental - 2024</p>
-                </article>
-
-                <article>
-                    <strong>Ganadores</strong>
-                    <h3>Paqarina Wasi</h3>
-                    <p>Hackathon Innovators - 2024</p>
-                </article>
-
-                <article>
-                    <strong>Participación</strong>
-                    <h3>Hackathon SpaceApp NASA</h3>
-                    <p>Universidad Continental - 2025</p>
-                </article>
-
-                <article>
-                    <strong>Participación</strong>
-                    <h3>ProInnovate</h3>
-                    <p>2026</p>
-                </article>
-
-                <article>
-                    <strong>2do Lugar</strong>
-                    <h3>Impactathon</h3>
-                    <p>Colaboración con estudiantes de Ciencias de la Comunicación - 2026</p>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================== FORMACIÓN ==================== -->
-        <section id="formacion">
-
-            <header>
-                <p>APRENDE CON ASDU</p>
-                <h2>Formación y aprendizaje</h2>
-            </header>
-
-            <article>
-
-                <h3>Python</h3>
-
-                <p>
-                    Curso orientado a introducir a los participantes en los
-                    fundamentos de la programación y la resolución de problemas
-                    mediante Python.
-                </p>
-
-            </article>
-
-            <article>
-
-                <h3>Desarrollo Web</h3>
-
-                <p>
-                    Curso enfocado en proporcionar conocimientos y herramientas
-                    fundamentales para la construcción de aplicaciones web.
-                </p>
-
-            </article>
-
-            <article>
-
-                <h3>Mentorías</h3>
-
-                <p>
-                    Espacios de acompañamiento y orientación donde estudiantes
-                    con mayor experiencia comparten conocimientos con otros
-                    participantes.
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- ==================== PRÓXIMAS INICIATIVAS ==================== -->
-        <section id="futuras-iniciativas">
-
-            <header>
-                <p>PRÓXIMAMENTE</p>
-                <h2>Nuevas iniciativas</h2>
-            </header>
-
-            <ul>
-                <li>
-                    <strong>Hackatones</strong>
-                    <p>
-                        Organización o participación en eventos de desarrollo
-                        intensivo de soluciones tecnológicas.
-                    </p>
-                </li>
-
-                <li>
-                    <strong>CTF - Capture The Flag</strong>
-                    <p>
-                        Actividades y competiciones prácticas de ciberseguridad.
-                    </p>
-                </li>
-
-                <li>
-                    <strong>Ponencias especializadas</strong>
-                    <p>
-                        Eventos académicos con docentes, especialistas e invitados.
-                    </p>
-                </li>
-
-                <li>
-                    <strong>Nuevas actividades formativas</strong>
-                    <p>
-                        Cursos, talleres y mentorías según las necesidades
-                        de la comunidad universitaria.
-                    </p>
-                </li>
-            </ul>
-
-        </section>
-
-
-        <!-- ==================== EQUIPO ==================== -->
-        <section id="equipo">
-
-            <header>
-                <p>COMUNIDAD ASDU</p>
-                <h2>Nuestro equipo</h2>
-            </header>
-
-
-            <article>
-
-                <h3>Equipo de coordinación</h3>
-
-                <div>
-
-                    <article>
-                        <h4>Jose Antonio Sullca Aquino</h4>
-                        <p>Presidente</p>
-                    </article>
-
-                    <article>
-                        <h4>Jhon Jesus Quispe Machaca</h4>
-                        <p>Secretario</p>
-                    </article>
-
-                    <article>
-                        <h4>Luis Manuel Tinoco Toco</h4>
-                        <p>Tesorero</p>
-                    </article>
-
-                </div>
-
-            </article>
-
-
-            <article>
-
-                <h3>Integrantes</h3>
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>N.º</th>
-                            <th>Nombre</th>
-                            <th>Semestre</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>1</td>
-                            <td>Jose Antonio Sullca Aquino</td>
-                            <td>8vo</td>
-                        </tr>
-
-                        <tr>
-                            <td>2</td>
-                            <td>Jhon Jesus Quispe Machaca</td>
-                            <td>10mo</td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td>Luis Manuel Tinoco Toco</td>
-                            <td>10mo</td>
-                        </tr>
-
-                        <tr>
-                            <td>4</td>
-                            <td>Ronal Franklin Choquenaira Garcia</td>
-                            <td>9no</td>
-                        </tr>
-
-                        <tr>
-                            <td>5</td>
-                            <td>Carlos Daniel Pari Tellez</td>
-                            <td>5to</td>
-                        </tr>
-
-                        <tr>
-                            <td>6</td>
-                            <td>Saul Rodrigo Alata Arce</td>
-                            <td>4to</td>
-                        </tr>
-
-                        <tr>
-                            <td>7</td>
-                            <td>Ronaldo Ticona Hancco</td>
-                            <td>10mo</td>
-                        </tr>
-
-                        <tr>
-                            <td>8</td>
-                            <td>Oriol Fernando Palacios Durand</td>
-                            <td>10mo</td>
-                        </tr>
-
-                        <tr>
-                            <td>9</td>
-                            <td>Jose Manuel Bustinsa Quispe</td>
-                            <td>9no</td>
-                        </tr>
-
-                        <tr>
-                            <td>10</td>
-                            <td>Dante Camala Tapara</td>
-                            <td>4to</td>
-                        </tr>
-
-                        <tr>
-                            <td>11</td>
-                            <td>Hugo Ricardo Romero Paredes</td>
-                            <td>5to</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </article>
-
-        </section>
-
-
-        <!-- ==================== GALERÍA ==================== -->
-        <section id="galeria">
-
-            <header>
-                <p>ASDU EN ACCIÓN</p>
-                <h2>Galería</h2>
-            </header>
-
-            <div>
-
-                <figure>
-                    <img src="assets/images/galeria/actividad-1.jpg"
-                        alt="ASDU en concurso de Buenas Prácticas de Calidad UNSAAC">
-                    <figcaption>
-                        Buenas Prácticas de Calidad UNSAAC - 2024
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="assets/images/galeria/actividad-2.jpg"
-                        alt="Participación en Hackathon SpaceApp NASA">
-                    <figcaption>
-                        Hackathon SpaceApp NASA - 2024
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="assets/images/galeria/actividad-3.jpg"
-                        alt="Hackathon Innovators">
-                    <figcaption>
-                        Paqarina Wasi - Hackathon Innovators
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="assets/images/galeria/actividad-4.jpg"
-                        alt="Curso de Python ASDU">
-                    <figcaption>
-                        Curso de Python
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="assets/images/galeria/actividad-5.jpg"
-                        alt="Espacio de trabajo de ASDU">
-                    <figcaption>
-                        Espacio de trabajo
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="assets/images/galeria/actividad-6.jpg"
-                        alt="Inducción a nuevos estudiantes">
-                    <figcaption>
-                        Inducción a nuevos ingresantes
-                    </figcaption>
-                </figure>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================== PROYECCIÓN ==================== -->
-        <section id="proyeccion">
-
-            <header>
-                <p>EL FUTURO DE ASDU</p>
-                <h2>Proyección</h2>
-            </header>
-
-            <p>
-                ASDU busca continuar fortaleciendo su trabajo mediante la
-                consolidación de sus proyectos, la ampliación de sus actividades
-                formativas y la incorporación progresiva de nuevas áreas de
-                especialización.
-            </p>
-
-            <ol>
-
-                <li>
-                    Fortalecer el desarrollo de proyectos de software con
-                    aplicación práctica.
-                </li>
-
-                <li>
-                    Ampliar las oportunidades de formación mediante cursos,
-                    mentorías y talleres.
-                </li>
-
-                <li>
-                    Promover la participación en hackatones y competencias
-                    tecnológicas.
-                </li>
-
-                <li>
-                    Explorar actividades prácticas de ciberseguridad mediante
-                    retos CTF.
-                </li>
-
-                <li>
-                    Impulsar ponencias, seminarios y encuentros con especialistas.
-                </li>
-
-                <li>
-                    Establecer vínculos de colaboración con docentes y otras
-                    comunidades tecnológicas.
-                </li>
-
-                <li>
-                    Documentar los proyectos, aprendizajes y logros para
-                    fortalecer la continuidad institucional.
-                </li>
-
-            </ol>
-
-        </section>
-
-
-        <!-- ==================== CONTACTO ==================== -->
-        <section id="contacto">
-
-            <header>
-                <p>CONVERSEMOS</p>
-                <h2>Contacto</h2>
-            </header>
-
-            <address>
-
-                <p>
-                    <strong>Correo:</strong>
-                    <a href="mailto:asdu.dev.org.0000@gmail.com">
-                        asdu.dev.org.0000@gmail.com
-                    </a>
-                </p>
-
-                <p>
-                    <strong>GitHub:</strong>
-                    <a href="https://github.com/ASDU0"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        github.com/ASDU0
-                    </a>
-                </p>
-
-                <p>
-                    <strong>Web:</strong>
-                    <a href="https://asdu.onrender.com/asdu"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        asdu.onrender.com/asdu
-                    </a>
-                </p>
-
-            </address>
-
-        </section>
-
-    </main>
-
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer>
-
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <!-- MPC -->
+    <article class="panel" style="margin-top:clamp(14px,2vw,22px)">
+      <div class="score-top">
+        <span class="k">Matriz del Perfil Competitivo (MPC) · escala 1–4</span>
+        <span class="badge badge--warn">CXMT: 4.º lugar</span>
+      </div>
+      <div class="grid g2" style="align-items:center">
         <div>
+          <div class="bars" role="img" aria-label="Puntajes MPC: Samsung 3.85, SK hynix 3.80, Micron 3.50, CXMT 2.35">
+            <div class="bar-row">
+              <span class="bar-name">Samsung Electronics</span>
+              <div class="bar-track"><span class="bar-fill" style="width:96.25%"></span></div>
+              <span class="bar-val">3.85</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">SK hynix</span>
+              <div class="bar-track"><span class="bar-fill" style="width:95%"></span></div>
+              <span class="bar-val">3.80</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Micron Technology</span>
+              <div class="bar-track"><span class="bar-fill" style="width:87.5%"></span></div>
+              <span class="bar-val">3.50</span>
+            </div>
+            <div class="bar-row bar-row--cxmt">
+              <span class="bar-name">CXMT</span>
+              <div class="bar-track"><span class="bar-fill" style="width:58.75%"></span></div>
+              <span class="bar-val">2.35</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="p">La MPC compara a CXMT con Samsung Electronics, SK hynix y Micron Technology en siete factores clave de éxito de la industria DRAM. <b>CXMT ocupa el cuarto lugar (2.35), por debajo del promedio.</b></p>
+          <p class="p">Su única ventaja clara es la <b>competitividad de precios (4)</b>; sus mayores desventajas son la participación en el mercado (1), la innovación tecnológica (2) y la capacidad de producción (2). Los líderes dominan calidad, escala y acceso a clientes.</p>
+          <p class="p"><b>Implicancia:</b> cerrar la brecha tecnológica para competir más allá del precio.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Ver la tabla completa de la MPC (7 factores · 4 empresas)</summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table class="data" style="min-width:760px">
+              <thead>
+                <tr>
+                  <th>Factor clave de éxito</th><th class="num">Peso</th>
+                  <th class="num">CXMT</th><th class="num">Samsung</th><th class="num">SK hynix</th><th class="num">Micron</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Innovación y desarrollo tecnológico</td><td class="num">0.20</td><td class="num win">2 · 0.40</td><td class="num">4 · 0.80</td><td class="num">4 · 0.80</td><td class="num">4 · 0.80</td></tr>
+                <tr><td>Calidad y rendimiento de memorias DRAM</td><td class="num">0.20</td><td class="num win">3 · 0.60</td><td class="num">4 · 0.80</td><td class="num">4 · 0.80</td><td class="num">4 · 0.80</td></tr>
+                <tr><td>Costos y competitividad de precios</td><td class="num">0.15</td><td class="num win">4 · 0.60</td><td class="num">3 · 0.45</td><td class="num">3 · 0.45</td><td class="num">3 · 0.45</td></tr>
+                <tr><td>Capacidad de producción e infraestructura</td><td class="num">0.15</td><td class="num win">2 · 0.30</td><td class="num">4 · 0.60</td><td class="num">4 · 0.60</td><td class="num">3 · 0.45</td></tr>
+                <tr><td>Participación y posicionamiento en el mercado</td><td class="num">0.15</td><td class="num win">1 · 0.15</td><td class="num">4 · 0.60</td><td class="num">4 · 0.60</td><td class="num">3 · 0.45</td></tr>
+                <tr><td>Acceso a clientes y diversificación comercial</td><td class="num">0.10</td><td class="num win">2 · 0.20</td><td class="num">4 · 0.40</td><td class="num">4 · 0.40</td><td class="num">4 · 0.40</td></tr>
+                <tr><td>Estabilidad de la cadena de suministro</td><td class="num">0.05</td><td class="num win">2 · 0.10</td><td class="num">4 · 0.20</td><td class="num">3 · 0.15</td><td class="num">3 · 0.15</td></tr>
+                <tr class="total"><td>TOTAL</td><td class="num">1.00</td><td class="num">2.35</td><td class="num">3.85</td><td class="num">3.80</td><td class="num">3.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="p" style="margin-top:10px;font-size:12.5px">Cada celda muestra calificación · valor ponderado. Ponderado = peso × calificación.</p>
+        </div>
+      </details>
+    </article>
+  </div>
+</section>
 
-            <h2>ASDU</h2>
+<!-- ============================ 05 FODA ============================ -->
+<section class="section" id="foda">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">05</span> Matriz FODA y estrategias FO · DO · FA · DA</p>
+      <h2>Doce estrategias nacidas del cruce de factores internos y externos</h2>
+      <p class="sec-lead">Cada estrategia combina factores de las fortalezas o debilidades con oportunidades o amenazas. Predominan las estrategias intensivas, coherentes con una empresa en crecimiento dentro de una industria con alta demanda.</p>
+    </header>
 
-            <p>
-                Association of Software Developers UNSAAC
-            </p>
-
-            <p>
-                Desarrollo, investigación y conocimiento.
-            </p>
-
+    <div class="foda-grid">
+      <div class="foda-col">
+        <div class="foda-block">
+          <div class="foda-head"><span class="foda-code">FO</span><h3>Fortalezas + oportunidades</h3><p>ofensivas</p></div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">FO1</span><span class="factor-tags"><span class="tag tag--pos">F1</span><span class="tag tag--pos">F2</span><span class="tag tag--pos">O1</span><span class="tag tag--pos">O4</span></span><span class="strategy-type">Desarrollo de productos</span></div>
+            <p>Acelerar el desarrollo de memorias DDR5, LPDDR6 y HBM para inteligencia artificial y centros de datos.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">FO2</span><span class="factor-tags"><span class="tag tag--pos">F3</span><span class="tag tag--pos">F4</span><span class="tag tag--pos">O2</span><span class="tag tag--pos">O5</span></span><span class="strategy-type">Penetración en el mercado</span></div>
+            <p>Ampliar la capacidad hacia 420 000 obleas por mes para sustituir memorias importadas en los fabricantes chinos de teléfonos inteligentes, computadoras y servidores.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">FO3</span><span class="factor-tags"><span class="tag tag--pos">F1</span><span class="tag tag--pos">F5</span><span class="tag tag--pos">O2</span><span class="tag tag--pos">O3</span></span><span class="strategy-type">Desarrollo de mercados</span></div>
+            <p>Ingresar a los segmentos automotriz e industrial con memorias de grado automotriz.</p>
+          </div>
         </div>
 
-        <div>
+        <div class="foda-block">
+          <div class="foda-head"><span class="foda-code">FA</span><h3>Fortalezas + amenazas</h3><p>defensivas</p></div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">FA1</span><span class="factor-tags"><span class="tag tag--pos">F2</span><span class="tag tag--neg">A2</span><span class="tag tag--neg">A5</span></span><span class="strategy-type">Desarrollo de productos</span></div>
+            <p>Desarrollar técnicas propias de fabricación con litografía DUV que reduzcan la dependencia de equipos restringidos.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">FA2</span><span class="factor-tags"><span class="tag tag--pos">F4</span><span class="tag tag--pos">F5</span><span class="tag tag--neg">A1</span></span><span class="strategy-type">Penetración en el mercado</span></div>
+            <p>Concentrar la oferta en el mercado chino, donde la cercanía y el apoyo estatal compensan la ventaja de los líderes.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">FA3</span><span class="factor-tags"><span class="tag tag--pos">F3</span><span class="tag tag--neg">A3</span></span><span class="strategy-type">Penetración en el mercado</span></div>
+            <p>Firmar contratos de suministro de largo plazo con empresas de nube e IA para estabilizar los ingresos ante los ciclos de precios.</p>
+          </div>
+        </div>
+      </div>
 
-            <h3>Navegación</h3>
-
-            <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#logros">Logros</a></li>
-                <li><a href="#equipo">Equipo</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-
+      <div class="foda-col">
+        <div class="foda-block">
+          <div class="foda-head"><span class="foda-code">DO</span><h3>Debilidades + oportunidades</h3><p>reorientación</p></div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">DO1</span><span class="factor-tags"><span class="tag tag--neg">D3</span><span class="tag tag--pos">O3</span></span><span class="strategy-type">Integración hacia atrás</span></div>
+            <p>Asociarse con fabricantes nacionales de equipos y materiales para asegurar el suministro.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">DO2</span><span class="factor-tags"><span class="tag tag--neg">D2</span><span class="tag tag--neg">D4</span><span class="tag tag--pos">O1</span><span class="tag tag--pos">O4</span></span><span class="strategy-type">Desarrollo de productos</span></div>
+            <p>Destinar los recursos de la salida a bolsa a la I+D de procesos (nuevo nodo y apilamiento HBM) para cerrar la brecha tecnológica.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">DO3</span><span class="factor-tags"><span class="tag tag--neg">D1</span><span class="tag tag--neg">D5</span><span class="tag tag--pos">O1</span></span><span class="strategy-type">Desarrollo de mercados</span></div>
+            <p>Exportar a mercados sin restricciones (Sudeste Asiático, India, Medio Oriente y América Latina) mediante alianzas con fabricantes y distribuidores.</p>
+          </div>
         </div>
 
-        <div>
-
-            <h3>Universidad</h3>
-
-            <p>
-                Universidad Nacional de San Antonio Abad del Cusco
-            </p>
-
-            <p>
-                Escuela Profesional de Ingeniería Informática y de Sistemas
-            </p>
-
+        <div class="foda-block">
+          <div class="foda-head"><span class="foda-code">DA</span><h3>Debilidades + amenazas</h3><p>supervivencia</p></div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">DA1</span><span class="factor-tags"><span class="tag tag--neg">D2</span><span class="tag tag--neg">A3</span><span class="tag tag--neg">A4</span></span><span class="strategy-type">Recorte de gastos</span></div>
+            <p>Ejecutar un programa de reducción del costo por bit (mejora del rendimiento y la eficiencia) ante una posible normalización de precios.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">DA2</span><span class="factor-tags"><span class="tag tag--neg">D3</span><span class="tag tag--neg">A2</span></span><span class="strategy-type">Integración hacia atrás</span></div>
+            <p>Diversificar proveedores y mantener inventarios estratégicos de repuestos y materiales críticos.</p>
+          </div>
+          <div class="strategy">
+            <div class="strategy-top"><span class="strategy-code">DA3</span><span class="factor-tags"><span class="tag tag--neg">D4</span><span class="tag tag--neg">D5</span><span class="tag tag--neg">A1</span></span><span class="strategy-type">Enajenación</span></div>
+            <p>Retirarse de las líneas heredadas de baja rentabilidad (DDR4 y LPDDR4X) para concentrar el capital en productos de mayor valor.</p>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <hr>
+<!-- ============================ 06 AJUSTE ============================ -->
+<section class="section section--alt" id="ajuste">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">06</span> Etapa de ajuste</p>
+      <h2>PEyEA, BCG y matriz IE: tres lecturas que apuntan en la misma dirección</h2>
+      <p class="sec-lead">Las tres matrices coinciden (3 de 3) en dos estrategias: <b>desarrollo de productos</b> y <b>penetración en el mercado</b>. Eso define la estrategia principal antes de la MPEC.</p>
+    </header>
 
-        <p>
-            &copy; 2026 ASDU - Association of Software Developers UNSAAC.
-            Todos los derechos reservados.
-        </p>
+    <!-- PEyEA -->
+    <article class="matrix-panel">
+      <div class="figbox">
+        <figure>
+          <svg class="chart" viewBox="0 0 520 488" role="img" aria-label="Matriz PEyEA de CXMT: el vector direccional (1.00; 0.37) cae en el cuadrante agresivo">
+            <defs>
+              <marker id="arrP" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0,0L10,5L0,10z" class="c-arrow"/>
+              </marker>
+            </defs>
+            <rect x="272" y="36" width="200" height="200" class="c-best"/>
+            <rect x="72" y="36" width="400" height="400" class="c-border"/>
+            <g class="c-grid">
+              <line x1="138.67" y1="36" x2="138.67" y2="436"/>
+              <line x1="205.33" y1="36" x2="205.33" y2="436"/>
+              <line x1="338.67" y1="36" x2="338.67" y2="436"/>
+              <line x1="405.33" y1="36" x2="405.33" y2="436"/>
+              <line x1="72" y1="102.67" x2="472" y2="102.67"/>
+              <line x1="72" y1="169.33" x2="472" y2="169.33"/>
+              <line x1="72" y1="302.67" x2="472" y2="302.67"/>
+              <line x1="72" y1="369.33" x2="472" y2="369.33"/>
+            </g>
+            <line x1="272" y1="36" x2="272" y2="436" class="c-axis"/>
+            <line x1="72" y1="236" x2="472" y2="236" class="c-axis"/>
+            <text x="272" y="24" text-anchor="middle" class="c-strong">FF</text>
+            <text x="272" y="476" text-anchor="middle" class="c-strong">EE</text>
+            <text x="58" y="240" text-anchor="middle" class="c-strong">VC</text>
+            <text x="488" y="240" text-anchor="middle" class="c-strong">FI</text>
+            <text x="172" y="66" text-anchor="middle" class="c-muted">CONSERVADOR</text>
+            <text x="372" y="66" text-anchor="middle" class="c-quad-on">AGRESIVO</text>
+            <text x="172" y="416" text-anchor="middle" class="c-muted">DEFENSIVO</text>
+            <text x="372" y="416" text-anchor="middle" class="c-muted">COMPETITIVO</text>
+            <text x="72" y="452" text-anchor="middle">−6</text>
+            <text x="138.67" y="452" text-anchor="middle">−4</text>
+            <text x="205.33" y="452" text-anchor="middle">−2</text>
+            <text x="272" y="452" text-anchor="middle">0</text>
+            <text x="338.67" y="452" text-anchor="middle">2</text>
+            <text x="405.33" y="452" text-anchor="middle">4</text>
+            <text x="472" y="452" text-anchor="middle">6</text>
+            <text x="64" y="40" text-anchor="end">6</text>
+            <text x="64" y="106.67" text-anchor="end">4</text>
+            <text x="64" y="173.33" text-anchor="end">2</text>
+            <text x="64" y="240" text-anchor="end">0</text>
+            <text x="64" y="306.67" text-anchor="end">−2</text>
+            <text x="64" y="373.33" text-anchor="end">−4</text>
+            <text x="64" y="440" text-anchor="end">−6</text>
+            <line x1="272" y1="236" x2="302.5" y2="224.6" class="c-vec" marker-end="url(#arrP)"/>
+            <circle cx="305.33" cy="223.67" r="5" class="c-node"/>
+            <text x="316" y="216" class="c-strong">CXMT (1.00; 0.37)</text>
+          </svg>
+          <figcaption>Fig. 1 · Vector direccional de la matriz PEyEA sobre una escala de −6 a +6 por eje.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="matrix-title">
+          <h3>Matriz PEyEA</h3>
+          <span class="badge badge--acc">Cuadrante agresivo</span>
+        </div>
+        <p class="p">La matriz de la Posición Estratégica y Evaluación de la Acción cruza dos dimensiones internas (fuerza financiera, ventaja competitiva) con dos externas (estabilidad del entorno, fuerza de la industria).</p>
+        <div class="dim-grid">
+          <div class="dim"><span>Fuerza financiera · FF</span><b class="pos">4.20</b></div>
+          <div class="dim"><span>Fuerza de la industria · FI</span><b class="pos">4.50</b></div>
+          <div class="dim"><span>Ventaja competitiva · VC</span><b class="neg">−3.50</b></div>
+          <div class="dim"><span>Estabilidad del entorno · EE</span><b class="neg">−3.83</b></div>
+        </div>
+        <p class="p">Vector: <b>X = VC + FI = 1.00</b> · <b>Y = FF + EE = 0.37</b>. La fuerza financiera (márgenes del ciclo alcista y recursos de la salida a bolsa) y la industria (demanda por IA) son altas, pero el vector está cerca del origen: la desventaja competitiva y las restricciones comerciales moderan la postura.</p>
+        <p class="p"><b>Recomendación:</b> estrategias intensivas (desarrollo de productos, penetración, desarrollo de mercados) junto con integración hacia atrás.</p>
+        <details>
+          <summary>Ver las calificaciones de las 4 dimensiones</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>Dimensión / criterio</th><th class="num">Cal.</th><th class="num">Promedio</th></tr></thead>
+                <tbody>
+                  <tr class="group"><td colspan="3">Fuerza financiera (FF)</td></tr>
+                  <tr><td>Rentabilidad (margen bruto cercano al 35 % y fuertes utilidades en 2026)</td><td class="num">+5</td><td class="num">4.20</td></tr>
+                  <tr><td>Liquidez (captó unos 57 900 millones de yuanes en su salida a bolsa)</td><td class="num">+6</td><td></td></tr>
+                  <tr><td>Apalancamiento y necesidades de inversión</td><td class="num">+3</td><td></td></tr>
+                  <tr><td>Flujo de caja</td><td class="num">+5</td><td></td></tr>
+                  <tr><td>Facilidad para salir del mercado</td><td class="num">+2</td><td></td></tr>
+                  <tr class="group"><td colspan="3">Ventaja competitiva (VC)</td></tr>
+                  <tr><td>Participación en el mercado (cerca del 10 % frente al 38 % de Samsung)</td><td class="num">−4</td><td class="num">−3.50</td></tr>
+                  <tr><td>Calidad del producto</td><td class="num">−3</td><td></td></tr>
+                  <tr><td>Ciclo de vida del producto (DDR5, LPDDR5X, LPDDR6)</td><td class="num">−2</td><td></td></tr>
+                  <tr><td>Conocimiento tecnológico (sin acceso a litografía EUV)</td><td class="num">−4</td><td></td></tr>
+                  <tr><td>Control sobre proveedores de equipos</td><td class="num">−5</td><td></td></tr>
+                  <tr><td>Lealtad de los clientes</td><td class="num">−3</td><td></td></tr>
+                  <tr class="group"><td colspan="3">Estabilidad del entorno (EE)</td></tr>
+                  <tr><td>Cambios tecnológicos</td><td class="num">−5</td><td class="num">−3.83</td></tr>
+                  <tr><td>Variabilidad de la demanda y de los precios de DRAM</td><td class="num">−4</td><td></td></tr>
+                  <tr><td>Barreras de entrada al mercado</td><td class="num">−1</td><td></td></tr>
+                  <tr><td>Presión competitiva</td><td class="num">−4</td><td></td></tr>
+                  <tr><td>Restricciones comerciales y de exportación</td><td class="num">−6</td><td></td></tr>
+                  <tr><td>Elasticidad de la demanda respecto al precio</td><td class="num">−3</td><td></td></tr>
+                  <tr class="group"><td colspan="3">Fuerza de la industria (FI)</td></tr>
+                  <tr><td>Potencial de crecimiento (demanda de memoria por IA)</td><td class="num">+6</td><td class="num">4.50</td></tr>
+                  <tr><td>Potencial de utilidades</td><td class="num">+5</td><td></td></tr>
+                  <tr><td>Estabilidad financiera de la industria</td><td class="num">+3</td><td></td></tr>
+                  <tr><td>Conocimiento tecnológico de la industria</td><td class="num">+5</td><td></td></tr>
+                  <tr><td>Aprovechamiento de recursos</td><td class="num">+4</td><td></td></tr>
+                  <tr><td>Productividad y uso de la capacidad</td><td class="num">+4</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
 
-    </footer>
+    <!-- BCG -->
+    <article class="matrix-panel">
+      <div class="figbox">
+        <figure>
+          <svg class="chart" viewBox="0 0 600 480" role="img" aria-label="Matriz BCG de CXMT: DDR5, LPDDR5X/LPDDR6 y HBM son interrogantes; DDR4/LPDDR4X es un perro">
+            <rect x="76" y="48" width="480" height="360" class="c-border"/>
+            <g class="c-grid">
+              <line x1="172" y1="48" x2="172" y2="408"/>
+              <line x1="268" y1="48" x2="268" y2="408"/>
+              <line x1="364" y1="48" x2="364" y2="408"/>
+              <line x1="460" y1="48" x2="460" y2="408"/>
+              <line x1="76" y1="138" x2="556" y2="138"/>
+              <line x1="76" y1="318" x2="556" y2="318"/>
+            </g>
+            <line x1="316" y1="48" x2="316" y2="408" class="c-axis"/>
+            <line x1="76" y1="228" x2="556" y2="228" class="c-axis"/>
+            <text x="196" y="212" text-anchor="middle" class="c-muted">ESTRELLAS</text>
+            <text x="436" y="212" text-anchor="middle" class="c-quad-on">INTERROGANTES</text>
+            <text x="196" y="398" text-anchor="middle" class="c-muted">VACAS LECHERAS</text>
+            <text x="456" y="398" text-anchor="middle" class="c-muted">PERROS</text>
+
+            <line x1="340" y1="93" x2="246" y2="150" class="c-leader"/>
+            <text x="240" y="146" text-anchor="end" class="c-strong">LPDDR5X / LPDDR6</text>
+            <text x="240" y="160" text-anchor="end" class="c-sub">0.45 · +15 %</text>
+
+            <line x1="412" y1="66" x2="452" y2="140" class="c-leader"/>
+            <text x="456" y="146" class="c-strong">DDR5</text>
+            <text x="456" y="160" class="c-sub">0.30 · +18 %</text>
+
+            <line x1="538" y1="50" x2="508" y2="30" class="c-leader"/>
+            <text x="504" y="26" text-anchor="end" class="c-strong">HBM · 2 %</text>
+
+            <line x1="364" y1="363" x2="318" y2="330" class="c-leader"/>
+            <text x="310" y="326" text-anchor="end" class="c-strong">DDR4 / LPDDR4X</text>
+            <text x="310" y="340" text-anchor="end" class="c-sub">0.40 · −15 %</text>
+
+            <circle cx="412" cy="66" r="34" class="c-bub"/>
+            <text x="412" y="70" text-anchor="middle" class="c-inbub">45 %</text>
+            <circle cx="340" cy="93" r="34" class="c-bub"/>
+            <text x="340" y="97" text-anchor="middle" class="c-inbub">45 %</text>
+            <circle cx="546.4" cy="48" r="8" class="c-bub"/>
+            <circle cx="364" cy="363" r="14" class="c-bub-dog"/>
+            <text x="364" y="367" text-anchor="middle" class="c-inbub">8 %</text>
+
+            <text x="76" y="430" text-anchor="middle">1.0</text>
+            <text x="172" y="430" text-anchor="middle">0.8</text>
+            <text x="268" y="430" text-anchor="middle">0.6</text>
+            <text x="364" y="430" text-anchor="middle">0.4</text>
+            <text x="460" y="430" text-anchor="middle">0.2</text>
+            <text x="556" y="430" text-anchor="middle">0.0</text>
+            <text x="66" y="52" text-anchor="end">+20</text>
+            <text x="66" y="142" text-anchor="end">+10</text>
+            <text x="66" y="232" text-anchor="end">0</text>
+            <text x="66" y="322" text-anchor="end">−10</text>
+            <text x="66" y="412" text-anchor="end">−20</text>
+            <text x="316" y="460" text-anchor="middle">Participación relativa en el mercado (alta → baja)</text>
+            <text x="20" y="228" text-anchor="middle" transform="rotate(-90 20 228)">Crecimiento de la industria (%)</text>
+          </svg>
+          <figcaption>Fig. 2 · Matriz BCG: tamaño de burbuja = % estimado de ingresos de CXMT por línea de producto.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="matrix-title">
+          <h3>Matriz BCG</h3>
+          <span class="badge badge--warn">Interrogantes + un perro</span>
+        </div>
+        <p class="p">Clasifica las líneas de productos según su participación relativa (participación de CXMT ÷ participación del líder) y el crecimiento de la industria. Ejes: X de 1.0 a 0.0 (punto medio 0.5); Y de −20 % a +20 % (punto medio 0 %).</p>
+        <ul class="mini-list">
+          <li><b>Interrogantes</b> (alto crecimiento, baja participación relativa): DDR5 (45 % de ingresos), LPDDR5X/LPDDR6 (45 %) y HBM (2 %).</li>
+          <li><b>Perro</b>: DDR4/LPDDR4X (8 % de ingresos, crecimiento −15 %).</li>
+          <li>Ninguna línea alcanza aún la categoría de <b>estrella</b>.</li>
+        </ul>
+        <p class="p" style="margin-top:12px"><b>Recomendación:</b> convertir las interrogantes en estrellas con estrategias intensivas (penetración, desarrollo de mercados y de productos) y enajenar o liquidar la línea DDR4/LPDDR4X.</p>
+        <p class="p" style="font-size:12.5px;color:var(--ink-3)">CXMT no publica ventas por línea; los valores son estimaciones académicas basadas en su participación global (≈ 10 % frente al 38 % de Samsung).</p>
+      </div>
+    </article>
+
+    <!-- IE -->
+    <article class="matrix-panel">
+      <div class="figbox">
+        <figure>
+          <svg class="chart" viewBox="0 0 480 470" role="img" aria-label="Matriz Interna-Externa: CXMT está en la celda V, conservar y mantener, en (2.53; 2.65)">
+            <rect x="72" y="24" width="120" height="120" class="cell-good"/>
+            <rect x="192" y="24" width="120" height="120" class="cell-good"/>
+            <rect x="312" y="24" width="120" height="120" class="cell-warn"/>
+            <rect x="72" y="144" width="120" height="120" class="cell-good"/>
+            <rect x="192" y="144" width="120" height="120" class="cell-warn"/>
+            <rect x="312" y="144" width="120" height="120" class="cell-bad"/>
+            <rect x="72" y="264" width="120" height="120" class="cell-warn"/>
+            <rect x="192" y="264" width="120" height="120" class="cell-bad"/>
+            <rect x="312" y="264" width="120" height="120" class="cell-bad"/>
+            <rect x="72" y="24" width="360" height="360" class="c-border"/>
+            <g class="c-grid">
+              <line x1="192" y1="24" x2="192" y2="384"/>
+              <line x1="312" y1="24" x2="312" y2="384"/>
+              <line x1="72" y1="144" x2="432" y2="144"/>
+              <line x1="72" y1="264" x2="432" y2="264"/>
+            </g>
+            <text x="84" y="44" class="c-cellnum">I</text>
+            <text x="204" y="44" class="c-cellnum">II</text>
+            <text x="324" y="44" class="c-cellnum">III</text>
+            <text x="84" y="164" class="c-cellnum">IV</text>
+            <text x="204" y="164" class="c-cellnum">V</text>
+            <text x="324" y="164" class="c-cellnum">VI</text>
+            <text x="84" y="284" class="c-cellnum">VII</text>
+            <text x="204" y="284" class="c-cellnum">VIII</text>
+            <text x="324" y="284" class="c-cellnum">IX</text>
+            <circle cx="248.4" cy="186" r="7" class="c-hit"/>
+            <text x="248.4" y="212" text-anchor="middle" class="c-strong">CXMT</text>
+            <text x="248.4" y="225" text-anchor="middle" class="c-sub">(2.53; 2.65)</text>
+            <text x="72" y="402" text-anchor="middle">4</text>
+            <text x="192" y="402" text-anchor="middle">3</text>
+            <text x="312" y="402" text-anchor="middle">2</text>
+            <text x="432" y="402" text-anchor="middle">1</text>
+            <text x="64" y="28" text-anchor="end">4</text>
+            <text x="64" y="148" text-anchor="end">3</text>
+            <text x="64" y="268" text-anchor="end">2</text>
+            <text x="64" y="388" text-anchor="end">1</text>
+            <text x="252" y="432" text-anchor="middle">Total ponderado EFI (fuerte 4 → débil 1)</text>
+            <text x="20" y="204" text-anchor="middle" transform="rotate(-90 20 204)">Total ponderado EFE (alto 4 → bajo 1)</text>
+          </svg>
+          <figcaption>Fig. 3 · Matriz IE: posición de CXMT según los totales EFI (eje X) y EFE (eje Y).</figcaption>
+        </figure>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw sw--good"></i>Crecer y construir</span>
+          <span><i class="sw sw--warn"></i>Conservar y mantener</span>
+          <span><i class="sw sw--bad"></i>Cosechar o desinvertir</span>
+        </div>
+      </div>
+      <div>
+        <div class="matrix-title">
+          <h3>Matriz Interna-Externa</h3>
+          <span class="badge badge--acc">Celda V</span>
+        </div>
+        <p class="p">Con EFI = 2.53 y EFE = 2.65, ambos valores caen entre 2.0 y 2.99: CXMT se ubica en la <b>celda V</b>, la zona de <b>conservar y mantener</b>.</p>
+        <ul class="mini-list">
+          <li>Estrategias recomendadas para la celda V: penetración en el mercado y desarrollo de productos.</li>
+          <li>La empresa está cerca del límite con la celda II (<b>crecer y construir</b>): su EFE se aproxima a 3.0.</li>
+          <li>Si reduce la brecha tecnológica y la dependencia de equipos, puede pasar a una postura de crecimiento.</li>
+        </ul>
+        <div class="note" style="margin-top:16px"><b>Coincidencia 3 de 3.</b> PEyEA (agresivo), BCG (interrogantes) e IE (celda V) apuntan a <b>desarrollo de productos</b> y <b>penetración en el mercado</b>. Se elige como estrategia principal el <b>desarrollo de productos</b>: acelerar DDR5, LPDDR6 y HBM para IA y centros de datos.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ 07 MPEC ============================ -->
+<section class="section" id="mpec">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">07</span> Etapa de decisión</p>
+      <h2>MPEC: el desarrollo de productos gana con 6.46 sobre 8.00</h2>
+      <p class="sec-lead">La Matriz de la Planeación Estratégica Cuantitativa evalúa tres alternativas con los 20 factores y pesos de las matrices EFE y EFI. Cada factor recibe una puntuación de atractivo (PA) de 1 a 4; los pesos suman 2.00 y el máximo del PTA es 8.00.</p>
+    </header>
+
+    <div class="mpec-grid">
+      <article class="mpec-card mpec-card--win">
+        <div class="score-top"><span class="k" style="margin:0">E1 · PTA</span><span class="badge badge--acc">Estrategia principal</span></div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.12rem;margin:4px 0 0">Desarrollo de productos</h3>
+        <div class="mpec-pta"><b>6.46</b><span>/ 8.00</span></div>
+        <div class="meter" style="margin:4px 0 6px"><span class="meter-fill" style="width:80.75%"></span></div>
+        <p>Acelerar las memorias DDR5, LPDDR6 y HBM para inteligencia artificial y centros de datos. Ataca la brecha tecnológica (D2) y aprovecha la demanda de IA (O1), la competencia (A1) y la rápida obsolescencia (A5).</p>
+        <div class="factor-tags"><span class="tag tag--acc">O1</span><span class="tag tag--acc">A1</span><span class="tag tag--acc">D2</span><span class="tag tag--acc">F2</span><span class="tag tag--acc">A5</span></div>
+      </article>
+
+      <article class="mpec-card">
+        <div class="score-top"><span class="k" style="margin:0">E3 · PTA</span><span class="badge badge--line">Complementaria</span></div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.12rem;margin:4px 0 0">Integración hacia atrás</h3>
+        <div class="mpec-pta"><b>4.99</b><span>/ 8.00</span></div>
+        <div class="meter" style="margin:4px 0 6px"><span class="meter-fill" style="width:62.375%"></span></div>
+        <p>Asociarse con fabricantes nacionales de equipos y materiales para asegurar el suministro. Destaca frente a las restricciones de acceso a equipos (A2 y D3).</p>
+        <div class="factor-tags"><span class="tag tag--acc">A2</span><span class="tag tag--acc">D3</span><span class="tag tag--acc">O3</span><span class="tag tag--acc">F5</span></div>
+      </article>
+
+      <article class="mpec-card">
+        <div class="score-top"><span class="k" style="margin:0">E2 · PTA</span><span class="badge badge--line">Apoyo</span></div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.12rem;margin:4px 0 0">Penetración en el mercado</h3>
+        <div class="mpec-pta"><b>4.85</b><span>/ 8.00</span></div>
+        <div class="meter" style="margin:4px 0 6px"><span class="meter-fill" style="width:60.625%"></span></div>
+        <p>Ampliar la capacidad productiva y la participación en el mercado chino. Obtiene el menor puntaje: ampliar producción sin cerrar la brecha de costos expone a la volatilidad de precios.</p>
+        <div class="factor-tags"><span class="tag tag--acc">O2</span><span class="tag tag--acc">O5</span><span class="tag tag--acc">F3</span><span class="tag tag--acc">F4</span></div>
+      </article>
+    </div>
+
+    <div class="note"><b>Decisión de la MPEC.</b> CXMT debe priorizar el <b>desarrollo de productos</b>, apoyado en la <b>integración hacia atrás</b> con proveedores nacionales. La penetración y el desarrollo de mercados se mantienen como estrategias de apoyo para colocar la nueva producción.</div>
+
+    <details>
+      <summary>Ver la tabla completa de la MPEC (20 factores · PA y PTA por estrategia)</summary>
+      <div class="details-body">
+        <div class="table-wrap">
+          <table class="data" style="min-width:700px">
+            <thead>
+              <tr><th>Factor clave</th><th class="num">Peso</th><th class="num">E1 PA</th><th class="num">E1 PTA</th><th class="num">E2 PA</th><th class="num">E2 PTA</th><th class="num">E3 PA</th><th class="num">E3 PTA</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group"><td colspan="8">Oportunidades</td></tr>
+              <tr><td>O1. Demanda de memoria por IA y centros de datos</td><td class="num">0.15</td><td class="num">4</td><td class="num">0.60</td><td class="num">3</td><td class="num">0.45</td><td class="num">2</td><td class="num">0.30</td></tr>
+              <tr><td>O2. Expansión del mercado electrónico chino</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td><td class="num">4</td><td class="num">0.40</td><td class="num">2</td><td class="num">0.20</td></tr>
+              <tr><td>O3. Políticas de apoyo a la industria nacional</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td><td class="num">3</td><td class="num">0.30</td><td class="num">4</td><td class="num">0.40</td></tr>
+              <tr><td>O4. Nuevas generaciones DDR5, LPDDR5X y LPDDR6</td><td class="num">0.10</td><td class="num">4</td><td class="num">0.40</td><td class="num">2</td><td class="num">0.20</td><td class="num">2</td><td class="num">0.20</td></tr>
+              <tr><td>O5. Sustitución de importaciones</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td><td class="num">4</td><td class="num">0.40</td><td class="num">3</td><td class="num">0.30</td></tr>
+              <tr class="group"><td colspan="8">Amenazas</td></tr>
+              <tr><td>A1. Competencia de Samsung, SK hynix y Micron</td><td class="num">0.15</td><td class="num">4</td><td class="num">0.60</td><td class="num">2</td><td class="num">0.30</td><td class="num">2</td><td class="num">0.30</td></tr>
+              <tr><td>A2. Restricciones comerciales y tecnológicas</td><td class="num">0.10</td><td class="num">2</td><td class="num">0.20</td><td class="num">2</td><td class="num">0.20</td><td class="num">4</td><td class="num">0.40</td></tr>
+              <tr><td>A3. Volatilidad de los precios de DRAM</td><td class="num">0.08</td><td class="num">3</td><td class="num">0.24</td><td class="num">1</td><td class="num">0.08</td><td class="num">2</td><td class="num">0.16</td></tr>
+              <tr><td>A4. Elevados costos de inversión</td><td class="num">0.07</td><td class="num">2</td><td class="num">0.14</td><td class="num">1</td><td class="num">0.07</td><td class="num">2</td><td class="num">0.14</td></tr>
+              <tr><td>A5. Rápida obsolescencia tecnológica</td><td class="num">0.05</td><td class="num">4</td><td class="num">0.20</td><td class="num">2</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.15</td></tr>
+              <tr class="group"><td colspan="8">Fortalezas</td></tr>
+              <tr><td>F1. Especialización en DRAM (DDR5, LPDDR5X, LPDDR6)</td><td class="num">0.10</td><td class="num">4</td><td class="num">0.40</td><td class="num">3</td><td class="num">0.30</td><td class="num">2</td><td class="num">0.20</td></tr>
+              <tr><td>F2. Fuerte inversión en I+D</td><td class="num">0.12</td><td class="num">4</td><td class="num">0.48</td><td class="num">2</td><td class="num">0.24</td><td class="num">3</td><td class="num">0.36</td></tr>
+              <tr><td>F3. Expansión de la capacidad productiva</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td><td class="num">4</td><td class="num">0.40</td><td class="num">2</td><td class="num">0.20</td></tr>
+              <tr><td>F4. Liderazgo en el mercado chino</td><td class="num">0.10</td><td class="num">3</td><td class="num">0.30</td><td class="num">4</td><td class="num">0.40</td><td class="num">2</td><td class="num">0.20</td></tr>
+              <tr><td>F5. Respaldo estatal y solidez financiera</td><td class="num">0.08</td><td class="num">3</td><td class="num">0.24</td><td class="num">3</td><td class="num">0.24</td><td class="num">4</td><td class="num">0.32</td></tr>
+              <tr class="group"><td colspan="8">Debilidades</td></tr>
+              <tr><td>D1. Menor trayectoria internacional</td><td class="num">0.08</td><td class="num">3</td><td class="num">0.24</td><td class="num">2</td><td class="num">0.16</td><td class="num">1</td><td class="num">0.08</td></tr>
+              <tr><td>D2. Brecha tecnológica y mayor costo por bit</td><td class="num">0.15</td><td class="num">4</td><td class="num">0.60</td><td class="num">1</td><td class="num">0.15</td><td class="num">3</td><td class="num">0.45</td></tr>
+              <tr><td>D3. Dependencia de equipos extranjeros</td><td class="num">0.12</td><td class="num">2</td><td class="num">0.24</td><td class="num">2</td><td class="num">0.24</td><td class="num">4</td><td class="num">0.48</td></tr>
+              <tr><td>D4. Altas necesidades de capital</td><td class="num">0.07</td><td class="num">2</td><td class="num">0.14</td><td class="num">2</td><td class="num">0.14</td><td class="num">1</td><td class="num">0.07</td></tr>
+              <tr><td>D5. Concentración en clientes chinos</td><td class="num">0.08</td><td class="num">3</td><td class="num">0.24</td><td class="num">1</td><td class="num">0.08</td><td class="num">1</td><td class="num">0.08</td></tr>
+              <tr class="total"><td>TOTAL PTA</td><td class="num">2.00</td><td></td><td class="num">6.46</td><td></td><td class="num">4.85</td><td></td><td class="num">4.99</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ 08 OBJETIVOS ============================ -->
+<section class="section section--alt" id="objetivos">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">08</span> Objetivos (ejes) estratégicos</p>
+      <h2>Cuatro ejes estratégicos para el horizonte 2027–2031</h2>
+      <p class="sec-lead">A partir de la estrategia principal y de las complementarias seleccionadas en la MPEC se definen cuatro ejes con objetivos medibles, alineados con la visión de convertirse en «una empresa de memorias semiconductoras con tecnología líder y éxito comercial».</p>
+    </header>
+
+    <div class="axis-grid">
+      <article class="axis">
+        <div class="axis-top"><span class="axis-num" aria-hidden="true">I</span><div><p class="k">Eje I · estrategia de origen: desarrollo de productos (E1)</p><h3>Liderazgo tecnológico en productos de memoria</h3></div></div>
+        <dl>
+          <div><dt>Indicador</dt><dd>Ingresos de productos DDR5, LPDDR5X/LPDDR6 y HBM sobre ingresos totales.</dd></div>
+          <div><dt>Acción</dt><dd>Cerrar la brecha tecnológica con nuevas generaciones de DRAM de alto valor: DDR5, LPDDR6 y HBM.</dd></div>
+        </dl>
+        <div class="axis-goal"><b>≥ 85 %</b><span>en 2031</span></div>
+      </article>
+
+      <article class="axis">
+        <div class="axis-top"><span class="axis-num" aria-hidden="true">II</span><div><p class="k">Eje II · estrategia de origen: integración hacia atrás (E3)</p><h3>Autonomía de la cadena de suministro</h3></div></div>
+        <dl>
+          <div><dt>Indicador</dt><dd>Equipos y materiales críticos con al menos un proveedor alternativo calificado.</dd></div>
+          <div><dt>Acción</dt><dd>Reducir la exposición a las restricciones de exportación con proveedores nacionales o diversificados.</dd></div>
+        </dl>
+        <div class="axis-goal"><b>100 %</b><span>en 2031</span></div>
+      </article>
+
+      <article class="axis">
+        <div class="axis-top"><span class="axis-num" aria-hidden="true">III</span><div><p class="k">Eje III · estrategia de origen: penetración y desarrollo de mercados</p><h3>Crecimiento y diversificación de mercados</h3></div></div>
+        <dl>
+          <div><dt>Indicador</dt><dd>Participación en los ingresos mundiales de DRAM.</dd></div>
+          <div><dt>Acción</dt><dd>Aumentar la participación en el mercado chino y abrir los segmentos automotriz e industrial y mercados sin restricciones.</dd></div>
+        </dl>
+        <div class="axis-goal"><b>≥ 15 %</b><span>en 2031</span></div>
+      </article>
+
+      <article class="axis">
+        <div class="axis-top"><span class="axis-num" aria-hidden="true">IV</span><div><p class="k">Eje IV · estrategia de origen: recorte de gastos y soporte a E1–E3</p><h3>Excelencia operativa, talento y transformación digital</h3></div></div>
+        <dl>
+          <div><dt>Indicador</dt><dd>Reducción del costo por bit respecto a 2026.</dd></div>
+          <div><dt>Acción</dt><dd>Manufactura inteligente basada en datos, personal calificado y sistemas de información seguros.</dd></div>
+        </dl>
+        <div class="axis-goal"><b>≥ 30 %</b><span>en 2031</span></div>
+      </article>
+    </div>
+
+    <div class="note"><b>Eje transversal.</b> El eje IV sostiene a los otros tres: la manufactura inteligente, la analítica de datos y la ciberseguridad concentran el aporte de las tecnologías de información al plan. Las metas de 2031 son propuestas de este plan.</div>
+
+    <details>
+      <summary>Ver los objetivos anuales propuestos para 2027 (11 objetivos)</summary>
+      <div class="details-body">
+        <div class="table-wrap">
+          <table class="data" style="min-width:760px">
+            <thead><tr><th class="c">Eje</th><th>Objetivo anual 2027</th><th>Indicador</th><th>Meta</th><th>Responsable</th></tr></thead>
+            <tbody>
+              <tr><td class="code-cell c">I</td><td>Iniciar la producción en volumen de LPDDR6 y de la siguiente generación de DDR5 para servidores</td><td>Productos calificados por clientes</td><td>2 familias nuevas</td><td>I+D y Producción</td></tr>
+              <tr><td class="code-cell c">I</td><td>Entregar muestras de HBM a clientes nacionales de aceleradores de IA</td><td>Clientes con muestras en evaluación</td><td>≥ 2</td><td>I+D y Comercial</td></tr>
+              <tr><td class="code-cell c">I</td><td>Mantener la inversión en I+D</td><td>Gasto en I+D sobre ingresos</td><td>≥ 20 %</td><td>Finanzas e I+D</td></tr>
+              <tr><td class="code-cell c">II</td><td>Calificar proveedores nacionales para equipos de deposición, grabado y limpieza</td><td>Equipos nuevos de origen nacional</td><td>≥ 40 % de las compras</td><td>Abastecimiento e Ingeniería</td></tr>
+              <tr><td class="code-cell c">II</td><td>Constituir un inventario estratégico de repuestos y materiales críticos</td><td>Meses de cobertura</td><td>≥ 6 meses</td><td>Logística</td></tr>
+              <tr><td class="code-cell c">III</td><td>Firmar contratos de suministro de largo plazo con proveedores de nube y servidores</td><td>Ingresos bajo contratos de largo plazo</td><td>≥ 30 %</td><td>Comercial</td></tr>
+              <tr><td class="code-cell c">III</td><td>Obtener la certificación automotriz (IATF 16949 y AEC-Q100) para una línea LPDDR</td><td>Certificaciones obtenidas</td><td>1 línea certificada</td><td>Calidad y Comercial</td></tr>
+              <tr><td class="code-cell c">III</td><td>Abrir oficinas comerciales en el Sudeste Asiático e India</td><td>Oficinas en operación</td><td>2</td><td>Comercial</td></tr>
+              <tr><td class="code-cell c">IV</td><td>Implantar analítica de rendimiento en tiempo real sobre el sistema de ejecución de manufactura (MES)</td><td>Mejora del rendimiento de obleas</td><td>+3 puntos porcentuales</td><td>TI y Producción</td></tr>
+              <tr><td class="code-cell c">IV</td><td>Certificar el sistema de gestión de seguridad de la información</td><td>Certificación ISO/IEC 27001</td><td>Obtenida</td><td>TI</td></tr>
+              <tr><td class="code-cell c">IV</td><td>Ejecutar el programa anual de capacitación técnica</td><td>Horas de capacitación por trabajador</td><td>≥ 40 h</td><td>Recursos humanos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ 09 IMPLEMENTACIÓN ============================ -->
+<section class="section" id="implementacion">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">09</span> Implementación de la acción estratégica</p>
+      <h2>Del plan a la acción: presupuesto, talento y gestión del cambio</h2>
+      <p class="sec-lead">Implementar exige objetivos anuales, políticas, asignación de recursos y gestión del cambio. Los recursos de la salida a bolsa de 2026 se orientan a la mejora tecnológica de las líneas, la actualización de DRAM y la investigación prospectiva.</p>
+    </header>
+
+    <!-- Presupuesto -->
+    <article class="panel">
+      <div class="score-top">
+        <span class="k">Política presupuestaria · distribución de la inversión por eje</span>
+        <span class="badge badge--acc">100 % asignado</span>
+      </div>
+      <div class="budget-grid">
+        <div class="donut-box">
+          <svg class="donut" viewBox="0 0 180 180" role="img" aria-label="Distribución del presupuesto de inversión: eje I 45 %, eje II 20 %, eje III 15 %, eje IV 20 %">
+            <circle cx="90" cy="90" r="64" class="donut-track"/>
+            <circle cx="90" cy="90" r="64" class="donut-seg ds1" stroke-dasharray="180.96 402.12" transform="rotate(-90 90 90)"/>
+            <circle cx="90" cy="90" r="64" class="donut-seg ds2" stroke-dasharray="80.42 402.12" transform="rotate(72 90 90)"/>
+            <circle cx="90" cy="90" r="64" class="donut-seg ds3" stroke-dasharray="60.32 402.12" transform="rotate(144 90 90)"/>
+            <circle cx="90" cy="90" r="64" class="donut-seg ds4" stroke-dasharray="80.42 402.12" transform="rotate(198 90 90)"/>
+          </svg>
+          <div class="donut-center"><b>100 %</b><span>inversión</span></div>
+        </div>
+        <ul class="budget-legend">
+          <li><span class="bl-sw" style="background:var(--chart1)"></span><span class="bl-name">Eje I · Liderazgo tecnológico<small>I+D de nodos DRAM, LPDDR6 y HBM; líneas piloto.</small></span><span class="bl-val">45 %</span></li>
+          <li><span class="bl-sw" style="background:var(--chart2)"></span><span class="bl-name">Eje II · Autonomía de suministro<small>Calificación de equipos y materiales nacionales; inventario estratégico.</small></span><span class="bl-val">20 %</span></li>
+          <li><span class="bl-sw" style="background:var(--chart3)"></span><span class="bl-name">Eje III · Crecimiento y mercados<small>Ampliación de capacidad, oficinas comerciales y certificación automotriz.</small></span><span class="bl-val">15 %</span></li>
+          <li><span class="bl-sw" style="background:var(--chart4)"></span><span class="bl-name">Eje IV · Excelencia y transformación digital<small>Fábrica inteligente (MES, analítica), ciberseguridad y capacitación.</small></span><span class="bl-val">20 %</span></li>
+        </ul>
+      </div>
+      <div class="grid g2" style="margin-top:20px">
+        <div>
+          <p class="k">Reglas de la política presupuestaria</p>
+          <ol class="num-list">
+            <li>El presupuesto se distribuye por eje según la tabla, dando prioridad a la estrategia principal.</li>
+            <li>La inversión en I+D <b>no será inferior al 20 % de los ingresos anuales</b>, incluso en fases bajistas del ciclo.</li>
+            <li>Reserva de liquidez equivalente a <b>12 meses de gastos operativos</b> frente a la volatilidad de precios (A3).</li>
+            <li>Toda inversión superior a un umbral definido por el directorio requiere análisis de retorno y vinculación con un objetivo.</li>
+            <li>La ejecución se revisa <b>trimestralmente</b> con indicadores del Cuadro de Mando Integral.</li>
+          </ol>
+        </div>
+        <div>
+          <p class="k">Política de recursos humanos</p>
+          <ul class="mini-list">
+            <li><b>Atracción de talento:</b> alianzas con universidades de Hefei y de otras regiones para prácticas, becas e investigación conjunta.</li>
+            <li><b>Retención:</b> incentivos de largo plazo (acciones para personal clave de I+D e ingeniería).</li>
+            <li><b>Capacitación:</b> programa anual de formación técnica con un mínimo de 40 horas por trabajador.</li>
+            <li><b>Evaluación del desempeño:</b> objetivos individuales vinculados a los objetivos anuales y bonificaciones por indicadores.</li>
+            <li><b>Seguridad y salud:</b> normas estrictas en salas limpias y manejo de sustancias químicas.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cambio y políticas -->
+    <div class="grid g2" style="margin-top:clamp(14px,2vw,22px)">
+      <article class="panel">
+        <p class="k">Gestión del cambio · cinco pasos</p>
+        <ol class="steps">
+          <li><b>Comunicar la necesidad del cambio:</b> explicar los resultados del análisis y la urgencia de cerrar la brecha tecnológica.</li>
+          <li><b>Formar una coalición directiva:</b> comité de estrategia con I+D, producción, abastecimiento, comercial, finanzas y TI.</li>
+          <li><b>Involucrar y capacitar:</b> hacer partícipes a los ingenieros en la calificación de equipos nacionales y la mejora de procesos.</li>
+          <li><b>Lograr resultados tempranos:</b> difundir los primeros logros (un proveedor calificado, una mejora de rendimiento).</li>
+          <li><b>Institucionalizar el cambio:</b> incorporar los nuevos procesos en los procedimientos, sistemas de información y evaluación del desempeño.</li>
+        </ol>
+        <details>
+          <summary>Ver fuentes de resistencia y medidas de gestión</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table class="data" style="min-width:560px">
+                <thead><tr><th>Fuente de resistencia</th><th>Medida de gestión</th></tr></thead>
+                <tbody>
+                  <tr><td>Temor a perder calidad al cambiar a equipos y materiales nacionales</td><td>Pruebas piloto en paralelo y criterios de calificación técnica objetivos antes de cada sustitución.</td></tr>
+                  <tr><td>Sobrecarga de los equipos de I+D por el desarrollo simultáneo de varias familias</td><td>Priorización del portafolio según la MPEC y contratación de nuevo personal técnico.</td></tr>
+                  <tr><td>Resistencia al uso de nuevos sistemas de analítica y manufactura digital</td><td>Capacitación práctica y participación de los usuarios en el diseño de los tableros.</td></tr>
+                  <tr><td>Incertidumbre del personal ante el retiro de las líneas DDR4</td><td>Reubicación y reentrenamiento del personal en las nuevas líneas de producto.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="panel">
+        <p class="k">Políticas para todos · transversales a la organización</p>
+        <ul class="mini-list">
+          <li><b>Calidad:</b> sistema de gestión ISO 9001 y, en las líneas automotrices, IATF 16949.</li>
+          <li><b>Medio ambiente:</b> uso eficiente de agua y energía y gestión responsable de residuos químicos (ISO 14001).</li>
+          <li><b>Seguridad de la información:</b> protección de la propiedad intelectual, diseños y datos de manufactura (ISO/IEC 27001).</li>
+          <li><b>Cumplimiento normativo:</b> leyes de comercio exterior, control de exportaciones y competencia.</li>
+          <li><b>Ética e integridad:</b> conducta transparente con clientes, proveedores y autoridades; rechazo a la corrupción.</li>
+          <li><b>Mejora continua:</b> toda área propone y mide mejoras vinculadas a los objetivos anuales.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 10 EFECTOS ============================ -->
+<section class="section section--alt" id="efectos">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">10</span> Impacto en la organización</p>
+      <h2>Cómo cambia la organización al aplicar los ejes estratégicos</h2>
+      <p class="sec-lead">Cada eje modifica prioridades, personas, tecnología y estructura. En conjunto, los cambios orientan a CXMT hacia un modelo basado en tecnología y valor agregado, en lugar de competir solo por precio y volumen.</p>
+    </header>
+
+    <div class="effect-grid">
+      <article class="effect">
+        <h3><span class="e-idx">01</span> En el mercado</h3>
+        <dl>
+          <dt>Razón</dt>
+          <dd>Desarrollo de productos de mayor valor (DDR5, LPDDR6, HBM) y apertura de nuevos segmentos y países.</dd>
+          <dt>Efecto</dt>
+          <dd class="e-eff">Mayor participación en los ingresos mundiales de DRAM, menor dependencia de clientes chinos de bajo margen y mejor posicionamiento frente a Samsung, SK hynix y Micron.</dd>
+        </dl>
+      </article>
+      <article class="effect">
+        <h3><span class="e-idx">02</span> En el personal</h3>
+        <dl>
+          <dt>Razón</dt>
+          <dd>Necesidad de ingenieros especializados en nuevos procesos, equipos nacionales y análisis de datos.</dd>
+          <dt>Efecto</dt>
+          <dd class="e-eff">Contratación y capacitación intensiva, incentivos de retención y reubicación del personal de las líneas DDR4.</dd>
+        </dl>
+      </article>
+      <article class="effect">
+        <h3><span class="e-idx">03</span> En la tecnología</h3>
+        <dl>
+          <dt>Razón</dt>
+          <dd>Prioridad a la I+D de nuevos nodos y apilamiento HBM, y adopción de manufactura inteligente.</dd>
+          <dt>Efecto</dt>
+          <dd class="e-eff">Reducción del costo por bit, mayor rendimiento de las obleas y mayor protección de la propiedad intelectual con sistemas de información seguros.</dd>
+        </dl>
+      </article>
+      <article class="effect">
+        <h3><span class="e-idx">04</span> En la estructura orgánica</h3>
+        <dl>
+          <dt>Razón</dt>
+          <dd>Coordinación transversal de los cuatro ejes estratégicos.</dd>
+          <dt>Efecto</dt>
+          <dd class="e-eff">Creación de un comité de estrategia, una oficina de gestión de proyectos estratégicos y un área de calificación de proveedores nacionales; mayor peso de TI en la toma de decisiones.</dd>
+        </dl>
+      </article>
+      <article class="effect" style="grid-column:1 / -1">
+        <h3><span class="e-idx">05</span> En la infraestructura</h3>
+        <dl>
+          <dt>Razón</dt>
+          <dd>Ampliación de capacidad y modernización de las líneas existentes.</dd>
+          <dt>Efecto</dt>
+          <dd class="e-eff">Nuevas líneas para productos avanzados, laboratorios de empaquetado HBM, conversión de las líneas DDR4 y fortalecimiento del centro de datos y de la red industrial.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 11 CIERRE ============================ -->
+<section class="section" id="cierre">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">11</span> Síntesis del plan</p>
+      <h2>Conclusiones y recomendaciones</h2>
+      <p class="sec-lead">CXMT está en una posición estratégica promedio; el plan propone convertir esa base en una ventaja tecnológica sostenible durante 2027–2031.</p>
+    </header>
+
+    <div class="close-grid">
+      <article class="close-panel">
+        <h3>Conclusiones</h3>
+        <ol class="num-list">
+          <li><b>Posición promedio:</b> entorno favorable (EFE = 2.65) y posición interna (EFI = 2.53) limitada por la brecha tecnológica y la dependencia de equipos extranjeros.</li>
+          <li><b>Compite por precio:</b> su puntaje en la MPC (2.35) está lejos de los líderes; no puede sostener el crecimiento solo con mayor volumen.</li>
+          <li><b>Estrategias intensivas:</b> PEyEA, BCG e IE coinciden en recomendar desarrollo de productos y penetración; el portafolio está formado por interrogantes que requieren inversión para convertirse en estrellas.</li>
+          <li><b>Estrategia principal:</b> la MPEC identifica el desarrollo de productos (6.46) porque responde a la vez a la mayor oportunidad (memoria para IA) y a la principal debilidad (brecha tecnológica).</li>
+          <li><b>Integración hacia atrás indispensable:</b> sin suministro seguro de equipos y materiales, las restricciones de exportación frenarían cualquier avance tecnológico.</li>
+          <li><b>TI transversal:</b> la manufactura inteligente, la analítica de datos y la seguridad de la información sostienen la reducción de costos y la protección de la propiedad intelectual.</li>
+        </ol>
+      </article>
+      <article class="close-panel close-panel--rec">
+        <h3>Recomendaciones</h3>
+        <ol class="num-list">
+          <li><b>Priorizar en el presupuesto la I+D</b> de LPDDR6, DDR5 para servidores y HBM, manteniendo la inversión por encima del 20 % de los ingresos incluso en fases bajistas.</li>
+          <li><b>Crear un programa formal de calificación de proveedores nacionales</b> de equipos y materiales, con pruebas piloto que garanticen la calidad antes de cada sustitución.</li>
+          <li><b>Asegurar contratos de suministro de largo plazo</b> con proveedores de nube y servidores para reducir la exposición a la volatilidad de precios.</li>
+          <li><b>Retirar de forma ordenada las líneas DDR4/LPDDR4X</b> y reasignar su capacidad y su personal a los productos de mayor valor.</li>
+          <li><b>Implantar un Cuadro de Mando Integral</b> con los indicadores de los ejes y revisarlo trimestralmente en el comité de estrategia.</li>
+          <li><b>Actualizar el plan cada año</b> con la información financiera y de mercado más reciente, en especial las estimaciones de BCG, PEyEA y MPEC.</li>
+        </ol>
+      </article>
+    </div>
+
+    <details>
+      <summary>Bibliografía y fuentes (11 referencias)</summary>
+      <div class="details-body">
+        <ol class="refs">
+          <li><span class="rn">[1]</span>David, F. R. (2013). <i>Conceptos de administración estratégica</i> (14.ª ed.). Pearson Educación.</li>
+          <li><span class="rn">[2]</span>ChangXin Memory Technologies. (2025). <i>Prospecto de oferta pública inicial en el STAR Market de la Bolsa de Shanghái</i> [traducción al inglés]. <a href="https://saranormous.github.io/filing-websites/cxmt/" target="_blank" rel="noopener">saranormous.github.io/filing-websites/cxmt</a></li>
+          <li><span class="rn">[3]</span>CXMT. (s. f.). <i>About CXMT</i>. <a href="https://www.cxmt.com/en/about.html" target="_blank" rel="noopener">cxmt.com/en/about.html</a></li>
+          <li><span class="rn">[4]</span>CXMT. (s. f.). <i>Products and Services</i>. <a href="https://www.cxmt.com/en/" target="_blank" rel="noopener">cxmt.com/en</a></li>
+          <li><span class="rn">[5]</span>Reuters. (2025). <i>Chipmaker CXMT plans Shanghai listing with $42 billion valuation, sources say</i>. <a href="https://www.investing.com/news/stock-market-news/exclusivechipmaker-cxmt-plans-shanghai-listing-with-42-billion-valuation-sources-say-4298378" target="_blank" rel="noopener">investing.com</a></li>
+          <li><span class="rn">[6]</span>Reuters. (2026, 27 de julio). <i>What is CXMT and how did it become China's DRAM champion?</i> <a href="https://www.reuters.com/world/asia-pacific/what-is-cxmt-how-did-it-become-chinas-dram-champion-2026-07-27/" target="_blank" rel="noopener">reuters.com</a></li>
+          <li><span class="rn">[7]</span>Tech Times. (2026, 3 de septiembre). <i>CXMT hits 10 % DRAM market share</i> [datos de Counterpoint Research]. <a href="https://www.techtimes.com/articles/326440/20260903/cxmt-hits-10-dram-market-share-oligopoly-falls-below-90-two-years-early.htm" target="_blank" rel="noopener">techtimes.com</a></li>
+          <li><span class="rn">[8]</span>Seoul Economic Daily. (2026, 27 de mayo). <i>CXMT clears 6.5 trillion won IPO review as DRAM share jumps to 7.67 %</i>. <a href="https://en.sedaily.com/finance/2026/05/27/cxmt-clears-65-trillion-won-ipo-review-as-dram-share-jumps" target="_blank" rel="noopener">en.sedaily.com</a></li>
+          <li><span class="rn">[9]</span>TechNews. (2026, 26 de marzo). <i>Ingresos de CXMT en 2025</i> [en chino]. <a href="https://technews.tw/2026/03/26/china-cxmt-ai-boom/" target="_blank" rel="noopener">technews.tw</a></li>
+          <li><span class="rn">[10]</span>Implicator.ai. (2026, 27 de julio). <i>CXMT closes up 466 % in Shanghai debut</i>. <a href="https://www.implicator.ai/cxmt-closes-up-466-in-shanghai-debut-with-no-hbm-project-in-its-prospectus/" target="_blank" rel="noopener">implicator.ai</a></li>
+          <li><span class="rn">[11]</span>IT Home. (2025, 30 de diciembre). <i>CXMT solicita su salida a bolsa en el STAR Market</i> [en chino]. <a href="https://www.ithome.com/0/909/358.htm" target="_blank" rel="noopener">ithome.com</a></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo-tile logo-tile--wide"><img src="img/cxmt_logo.png" alt="CXMT"></span>
+        <div class="foot-title"><b>Plan Estratégico CXMT · 2027–2031</b><span>Universidad Nacional de San Antonio Abad del Cusco</span></div>
+      </div>
+      <div class="foot-links">
+        <a class="btn btn-ghost" href="main.pdf" target="_blank" rel="noopener">Documento completo · PDF</a>
+        <a class="btn btn-ghost" href="presentacion.pdf" target="_blank" rel="noopener">Diapositivas · PDF</a>
+      </div>
+    </div>
+    <div class="foot-line">
+      <span>Proyecto Final · Planeamiento y Dirección Estratégica de TI · Ingeniería Informática y de Sistemas · Cusco, Perú · 2026-II</span>
+      <a href="#inicio">Volver al inicio ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var map = {};
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var current = null;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        var a = map[e.target.id];
+        if (a && a !== current) {
+          if (current) current.classList.remove('active');
+          a.classList.add('active');
+          current = a;
+        }
+      }
+    });
+  }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+  Object.keys(map).forEach(function (id) { obs.observe(document.getElementById(id)); });
+})();
+</script>
 
 </body>
-
 </html>
