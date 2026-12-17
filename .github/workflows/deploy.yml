@@ -17,7 +17,7 @@ jobs:
       containerPort: "80"
       servicePort: "80"
       ingressEnabled: true
-      ingressPath: /CXMT/
+      ingressPath: /asdu/CXMT
       internalPath: /
     secrets:
       SSH_PASSWORD: ${{ secrets.EPIIS_SSH_PASSWORD }}
